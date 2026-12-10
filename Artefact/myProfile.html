@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"> 
+  <link rel="stylesheet" href="myprofileStyle.css">  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+
+</head>
+<body>
+    <h2>Daily Calorie Goal and Favorite Foods</h2>
+    
+    <form id="foodForm" onsubmit="return validateAndStoreData()">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" required pattern="[A-Za-z0-9]{3,20}" title="3-20 characters, letters and numbers only">
+        </div>
+        <div>
+            <label for="calories">Daily Calorie Goal:</label>
+            <input type="number" id="calories" required min="800" max="10000">
+        </div>
+        <div>
+            <label>Select Your Favorite Foods:</label>
+            <div id="foodOptions"></div>
+        </div>
+        <div>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+    
+    <div id="summary"></div>
+    <canvas id="foodChart" width="400" height="200"></canvas>
+    
+    <script>
+        let foodList = JSON.parse(`["Cows' milk", "Milk skim", "Buttermilk", "Evaporated, undiluted", "Powdered milk", "skim, instant", "skim, non-instant", "Goats' milk", "(1/2 cup ice cream)", "Cocoa", "skim. milk", "(cornstarch)", "Custard", "Ice cream", "Ice milk", "Cream or half-and-half", "or whipping", "Cheese", "uncreamed", "Cheddar", "Cheddar, grated cup", "Cream cheese", "Processed cheese", "Roquefort type", "Swiss", "Eggs raw", "Eggs Scrambled or fried", "Yolks", "Butter", "Hydrogenated cooking fat", "Lard", "Margarine", "Margarine, 2 pat or", "Mayonnaise", "Corn oil", "Olive oil", "Safflower seed oil", "French dressing", "Thousand Island sauce", "Bacon", "Beef", "Hamburger", "Ground lean", "Roast beef", "Steak", "Steak, lean, as round", "Corned beef", "Corned beef hash canned", "Corned beef hash Dried", "Pot-pie", "Corned beef hash Stew", "chicken", "Fried, breast or leg and thigh chicken", "Roasted chicken", "Chicken livers, fried", "Duck, domestic", "Lamb, chop, broiled", "Leg roasted", "Shoulder, braised", "Pork, chop, 1 thick", "Ham pan-broiled", "Ham, as ", "Ham, canned, spiced", "Pork roast", "Pork sausage", "Turkey", "Veal", "Roast", "Clams", "Cod", "Crab meat", "Fish sticks fried", "Flounder", "Haddock", "Halibut", "Herring", "Lobster", "Mackerel", "Oyster stew", "Salmon", "Sardines", "Scallops", "Shad", "Shrimp", "Swordfish", "Tuna", "Artichoke", "Asparagus", "Beans", "Lima", "Lima, dry, cooked", "Navy, baked with pork", "Red kidney", "Bean sprouts", "Beet greens", "Broccoli", "Brussels sprouts", "Sauerkraut", "Steamed cabbage", "Carrots", "Raw, grated", "Strips, from raw", "Cauliflower", "Celery", "Stalk raw", "Chard steamed", "Collards", "Corn", "cooked or canned", "Cucumbers", "Dandelion greens", "Eggplant", "Endive", "Kale", "Kohlrabi", "Lambs quarters, steamed", "Lentils", "Lettuce", "Iceberg", "Mushrooms canned", "Mustard greens", "Okra", "Onions", "Raw, green", "Parsley", "Parsnips", "Peas", "Fresh, steamed peas", "Split cooked peas", "heated peas", "Peppers canned", "Peppers Raw, green, sweet", "Peppers with beef and crumbs", "Potatoes, baked", "French-fried", "Potatoes Mashed with milk and butter", "Potatoes, pan-tried", "Scalloped with cheese potatoes", "Steamed potatoes before peeling", "Potato chips", "Radishes", "Rutabagas", "Soybeans", "Spinach", "Squash", "Winter, mashed", "Sweet potatoes", "Candied", "Tomatoes", "Raw, 2 by 2 1/2", "Tomato juice", "Tomato catsup", "Turnip greens", "Turnips, steamed", "Watercress stems, raw", "Apple juice canned", "Apple vinegar", "Apples, raw", "Stewed or canned", "Apricots", "Dried, uncooked", "Fresh", "Nectar, or juice", "Avocado", "Banana", "Blackberries", "Blueberries", "Cantaloupe", "Cherries", "Fresh, raw", "Cranberry sauce sweetened", "Dates", "Figs", "Fresh, raw figs", "figs Canned with syrup ", "Fruit cocktail, canned", "Grapefruit sections", "Grapefruit, fresh, 5 diameter", "Grapefruit juice", "Grapes", "European, as Muscat, Tokay", "Grape juice", "Lemon juice", "Lemonade concentratefrozen", "Limeade concentrate frozen", "Olives large", "OlivesRipe", "Oranges 3 diameter", "Orange juice", "Frozen ", "Papaya", "Peaches", "Pears", "Raw, 3 by 2V", "Persimmons", "Pineapple", "Pineapple Crushed", "Raw, diced", "Pineapple juice", "Plums", "Raw, 2 diameter", "Prunes", "Prune juice", "Raisins", "Raspberries", "Raw, red", "Rhubarb sweetened", "Strawberries", "Raw", "Tangerines", "Watermelon", "Biscuits", "Bread, cracked wheat", "Rye", "Corn bread ground meal", "Cornflakes", "Corn grits cooked", "Corn meal", "Crackers", "Soda, 2 1/2 square", "Farina", "Flour", "Wheat (all purpose)", "Wheat (whole)", "Macaroni", "Baked with cheese", "Muffins", "Noodles", "Oatmeal", "Pancakes 4 diameter", "Wheat, pancakes 4 diameter", "Pizza 14 diameter", "Popcorn salted", "Puffed rice", "Puffed wheat presweetened", "Rice", "Converted", "White", "Rice flakes", "Rice polish", "Rolls", "of refined flour", "whole-wheat", "Spaghetti with meat sauce", "with tomatoes and cheese", "Spanish rice", "Shredded wheat biscuit", "Waffles", "Wheat germ", "Wheat-germ cereal toasted", "Wheat meal cereal unrefined", "Wheat, cooked", "Bean soups", "Beef soup", "Bouillon", "chicken soup", "Clam chowder", "Cream soups", "Noodle", "Split-pea soup", "Tomato soup", "Vegetable", "Apple betty", "Bread pudding", "Cakes", "Chocolate fudge", "Cupcake", "Fruit cake", "Gingerbread", "Plain, with no icing", "Sponge cake", "Candy", "Chocolate creams", "Fudge", "Hard candies", "Marshmallows", "Milk chocolate", "Chocolate syrup", "Doughnuts", "Gelatin, made with water", "Honey", "Ices", "preserves", "Jellies", "Cane Syrup", "9 diameter pie", "Cherry Pie", "Lemon meringue", "Mince", "Pumpkin Pie", "Puddings Sugar", "3 teaspoons sugar", "Brown, firm-packed, dark sugar", "Syrup", "table blends sugar", "Tapioca cream pudding", "Almonds", "roasted and salted", "Brazil nuts", "Cashews", "coconut sweetened", "Peanut butter", "Peanut butter, natural", "Peanuts", "Pecans", "Sesame seeds", "Sunflower seeds", "Walnuts", "Beer", "Gin", "Wines", "Table (12.2% alcohol)", "Carbonated drinks Artificially sweetened", "Club soda", "Cola drinks", "Fruit-flavored soda", "Ginger ale", "Root beer", "Coffee", "Tea"]`);
+        
+        function loadFoods() {
+            let foodOptionsDiv = document.getElementById("foodOptions");
+            foodList.forEach(food => {
+                let label = document.createElement("label");
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.value = food;
+                checkbox.name = "foods";
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(" " + food));
+                foodOptionsDiv.appendChild(label);
+                foodOptionsDiv.appendChild(document.createElement("br"));
+            });
+        }
+
+        function validateAndStoreData() {
+            let username = document.getElementById("username").value;
+            let calories = document.getElementById("calories").value;
+            let selectedFoods = Array.from(document.querySelectorAll('input[name="foods"]:checked')).map(el => el.value);
+            
+            if (selectedFoods.length < 1 || selectedFoods.length > 10) {
+                alert("Please select between 1 and 10 foods.");
+                return false;
+            }
+
+            let userData = { username, calories, favoriteFoods: selectedFoods };
+			// For now, I am using localstorage which stores all user data locally in the browser, but this does not work well if I change browsers or PC, being one of the things around my code I couldn't figure out how to fix
+            let usersData = JSON.parse(localStorage.getItem("usersData")) || [];
+            usersData.push(userData);
+            localStorage.setItem("usersData", JSON.stringify(usersData));
+            
+            document.getElementById("foodForm").reset();
+            updateTopFoods();
+            return false;
+        }
+
+        function updateTopFoods() {
+            let usersData = JSON.parse(localStorage.getItem("usersData")) || [];
+            let foodCounts = {};
+            
+            usersData.forEach(user => {
+                user.favoriteFoods.forEach(food => {
+                    foodCounts[food] = (foodCounts[food] || 0) + 1;
+                });
+            });
+            
+            let sortedFoods = Object.keys(foodCounts).sort((a, b) => foodCounts[b] - foodCounts[a]).slice(0, 10);
+            
+            let summaryDiv = document.getElementById("summary");
+            summaryDiv.innerHTML = "<h3>Top 10 Favorite Foods</h3>" + sortedFoods.map(f => `<p>${f}: ${foodCounts[f]} votes</p>`).join("");
+			// Add here code to also create a new graph for this user, update the csv file and graph for all users (based on foodcoutns)
+			//	and show the graphs next to the sorted foods
+			// call a python script here that saves this userData into a csv file and creates the 2 html or svg graphs.
+        }
+		
+	  	   document.addEventListener("DOMContentLoaded", function() {
+           loadFoods();
+           updateTopFoods();
+});
+
+        window.onload = function() {
+        loadFoods();
+    updateTopFoods();
+}
+
+	
+    </script>
+</body>
+</html>

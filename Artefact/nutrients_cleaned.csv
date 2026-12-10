@@ -1,0 +1,321 @@
+Food,Calories,Protein,Fat,Sat.Fat,Fiber,Carbs,Category
+Cows' milk,67.6,3.3,4.1,3.7,0.0,4.9,Dairy products
+Milk skim,36.6,3.7,0.0,0.0,0.0,5.3,Dairy products
+Buttermilk,51.6,3.7,2.0,1.6,0.0,5.3,Dairy products
+"Evaporated, undiluted",136.9,6.3,7.9,7.1,0.0,9.5,Dairy products
+Powdered milk,500.0,26.2,27.2,23.3,0.0,37.9,Dairy products
+"skim, instant",341.2,35.3,0.0,0.0,0.0,49.4,Dairy products
+"skim, non-instant",341.2,35.3,0.0,0.0,1.2,49.4,Dairy products
+Goats' milk,67.6,3.3,4.1,3.3,0.0,4.5,Dairy products
+(1/2 cup ice cream),127.8,4.4,4.4,4.1,0.0,13.0,Dairy products
+Cocoa,93.3,3.2,4.4,4.0,0.0,10.3,Dairy products
+skim. milk,51.2,7.2,1.6,1.2,0.4,5.2,Dairy products
+(cornstarch),110.9,3.6,4.0,3.6,0.0,16.1,Dairy products
+Custard,114.9,5.2,5.6,4.4,0.0,11.3,Dairy products
+Ice cream,159.6,3.2,9.6,8.5,0.0,15.4,Dairy products
+Ice milk,144.7,4.7,5.3,4.7,0.0,16.8,Dairy products
+Cream or half-and-half,141.7,3.3,12.5,10.8,0.0,4.2,Dairy products
+or whipping,361.3,1.7,37.0,22.7,0.8,2.5,Dairy products
+Cheese,106.7,13.3,4.9,4.4,0.0,2.7,Dairy products
+uncreamed,86.7,16.9,0.0,0.0,0.0,2.7,Dairy products
+Cheddar,411.8,23.5,35.3,29.4,0.0,0.0,Dairy products
+"Cheddar, grated cup",403.6,25.0,33.9,30.4,0.0,1.8,Dairy products
+Cream cheese,375.0,7.1,39.3,35.7,0.0,3.6,Dairy products
+Processed cheese,375.0,25.0,32.1,28.6,0.0,0.0,Dairy products
+Roquefort type,375.0,21.4,32.1,28.6,0.0,0.0,Dairy products
+Swiss,375.0,25.0,28.6,25.0,0.0,0.0,Dairy products
+Eggs raw,150.0,12.0,12.0,10.0,0.0,0.0,Dairy products
+Eggs Scrambled or fried,171.9,10.2,12.5,10.9,0.0,0.8,Dairy products
+Yolks,352.9,17.6,29.4,23.5,0.0,0.0,"Fats, Oils, Shortenings"
+Butter,714.3,0.0,78.6,71.4,0.0,0.0,"Fats, Oils, Shortenings"
+Hydrogenated cooking fat,665.0,0.0,100.0,88.0,0.0,0.0,"Fats, Oils, Shortenings"
+Lard,901.8,0.0,100.0,83.6,0.0,0.0,"Fats, Oils, Shortenings"
+Margarine,719.6,0.0,81.2,67.9,0.0,0.0,"Fats, Oils, Shortenings"
+"Margarine, 2 pat or",714.3,0.0,78.6,64.3,0.0,0.0,"Fats, Oils, Shortenings"
+Mayonnaise,733.3,0.0,80.0,33.3,0.0,0.0,"Fats, Oils, Shortenings"
+Corn oil,892.9,0.0,100.0,35.7,0.0,0.0,"Fats, Oils, Shortenings"
+Olive oil,892.9,0.0,100.0,21.4,0.0,0.0,"Fats, Oils, Shortenings"
+Safflower seed oil,892.9,0.0,100.0,21.4,0.0,0.0,"Fats, Oils, Shortenings"
+French dressing,400.0,0.0,40.0,13.3,0.0,13.3,"Fats, Oils, Shortenings"
+Thousand Island sauce,500.0,0.0,53.3,20.0,0.0,6.7,"Fats, Oils, Shortenings"
+Bacon,593.8,25.0,50.0,43.8,0.0,6.2,"Meat, Poultry"
+Beef,288.2,27.1,18.8,17.6,0.0,0.0,"Meat, Poultry"
+Hamburger,288.2,24.7,20.0,17.6,0.0,0.0,"Meat, Poultry"
+Ground lean,217.6,28.2,11.8,10.6,0.0,0.0,"Meat, Poultry"
+Roast beef,458.8,18.8,42.4,41.2,0.0,0.0,"Meat, Poultry"
+Steak,388.2,23.5,31.8,29.4,0.0,0.0,"Meat, Poultry"
+"Steak, lean, as round",258.8,28.2,14.1,12.9,0.0,0.0,"Meat, Poultry"
+Corned beef,217.6,25.9,11.8,10.6,0.0,0.0,"Meat, Poultry"
+Corned beef hash canned,141.2,14.1,9.4,8.2,0.0,7.1,"Meat, Poultry"
+Corned beef hash Dried,205.4,33.9,7.1,7.1,0.0,0.0,"Meat, Poultry"
+Pot-pie,211.5,7.9,12.3,11.0,0.0,14.1,"Meat, Poultry"
+Corned beef hash Stew,78.7,6.4,4.3,3.8,0.0,6.4,"Meat, Poultry"
+chicken,217.6,27.1,10.6,8.2,0.0,0.0,"Meat, Poultry"
+"Fried, breast or leg and thigh chicken",288.2,29.4,17.6,12.9,0.0,0.0,"Meat, Poultry"
+Roasted chicken,290.0,25.0,20.0,16.0,0.0,0.0,"Meat, Poultry"
+"Chicken livers, fried",140.0,22.0,14.0,12.0,0.0,2.3,"Meat, Poultry"
+"Duck, domestic",370.0,16.0,28.0,0.0,0.0,0.0,"Meat, Poultry"
+"Lamb, chop, broiled",417.4,20.9,30.4,28.7,0.0,0.0,"Meat, Poultry"
+Leg roasted,365.1,23.3,16.3,16.3,0.0,0.0,"Meat, Poultry"
+"Shoulder, braised",335.3,21.2,27.1,24.7,0.0,0.0,"Meat, Poultry"
+"Pork, chop, 1 thick",260.0,16.0,21.0,18.0,0.0,0.0,"Meat, Poultry"
+Ham pan-broiled,341.2,18.8,25.9,22.4,0.0,0.0,"Meat, Poultry"
+"Ham, as ",298.2,22.8,22.8,19.3,0.0,0.0,"Meat, Poultry"
+"Ham, canned, spiced",289.5,14.0,24.6,21.1,0.0,1.8,"Meat, Poultry"
+Pork roast,364.7,24.7,28.2,24.7,0.0,0.0,"Meat, Poultry"
+Pork sausage,475.0,18.0,44.0,40.0,0.0,0.0,"Meat, Poultry"
+Turkey,265.0,27.0,15.0,0.0,0.0,0.0,"Meat, Poultry"
+Veal,217.6,27.1,10.6,9.4,0.0,0.0,"Meat, Poultry"
+Roast,358.8,15.3,16.5,15.3,0.0,0.0,"Meat, Poultry"
+Clams,102.4,14.1,1.2,0.0,0.0,2.4,"Fish, Seafood"
+Cod,170.0,28.0,5.0,0.0,0.0,0.0,"Fish, Seafood"
+Crab meat,105.9,16.5,2.4,0.0,0.0,1.2,"Fish, Seafood"
+Fish sticks fried,178.6,17.0,8.9,4.5,0.0,7.1,"Fish, Seafood"
+Flounder,200.0,30.0,8.0,0.0,0.0,0.0,"Fish, Seafood"
+Haddock,158.8,18.8,5.9,4.7,0.0,7.1,"Fish, Seafood"
+Halibut,182.0,26.0,8.0,0.0,0.0,0.0,"Fish, Seafood"
+Herring,211.0,22.0,13.0,0.0,0.0,0.0,"Fish, Seafood"
+Lobster,92.0,18.0,1.0,0.0,0.0,0.0,"Fish, Seafood"
+Mackerel,182.4,21.2,10.6,0.0,0.0,0.0,"Fish, Seafood"
+Oyster stew,147.1,22.4,7.1,1.2,0.0,0.0,"Fish, Seafood"
+Salmon,141.2,20.0,5.9,1.2,0.0,0.0,"Fish, Seafood"
+Sardines,211.8,25.9,10.6,4.7,0.0,0.0,"Fish, Seafood"
+Scallops,104.0,18.0,8.0,0.0,0.0,10.0,"Fish, Seafood"
+Shad,200.0,23.5,11.8,0.0,0.0,0.0,"Fish, Seafood"
+Shrimp,129.4,27.1,1.2,0.0,0.0,0.0,"Fish, Seafood"
+Swordfish,180.0,27.0,6.0,0.0,0.0,0.0,"Fish, Seafood"
+Tuna,200.0,29.4,8.2,3.5,0.0,0.0,"Fish, Seafood"
+Artichoke,26.0,2.0,0.0,0.0,2.0,10.0,Vegetables
+Asparagus,18.8,1.0,0.0,0.0,0.5,3.1,Vegetables
+Beans,20.0,0.8,0.0,0.0,0.6,4.8,Vegetables
+Lima,87.5,5.0,0.0,0.0,1.9,15.0,Vegetables
+"Lima, dry, cooked",135.4,8.3,0.0,0.0,1.0,25.0,Vegetables
+"Navy, baked with pork",125.0,5.5,3.0,3.0,1.0,18.5,Vegetables
+Red kidney,88.5,5.8,0.4,0.0,1.0,16.2,Vegetables
+Bean sprouts,34.0,2.0,0.0,0.0,0.6,6.0,Vegetables
+Beet greens,27.0,2.0,0.0,0.0,1.4,6.0,Vegetables
+Broccoli,30.0,3.3,0.0,0.0,1.3,5.3,Vegetables
+Brussels sprouts,46.2,4.6,0.0,0.0,1.3,9.2,Vegetables
+Sauerkraut,21.3,0.7,0.0,0.0,0.8,4.7,Vegetables
+Steamed cabbage,23.5,1.2,0.0,0.0,0.8,5.3,Vegetables
+Carrots,30.0,0.7,0.0,0.0,0.6,6.7,Vegetables
+"Raw, grated",40.9,0.9,0.0,0.0,1.1,9.1,Vegetables
+"Strips, from raw",40.0,0.0,0.0,0.0,1.0,10.0,Vegetables
+Cauliflower,25.0,2.5,0.0,0.0,0.8,5.0,Vegetables
+Celery,20.0,1.0,0.0,0.0,1.0,4.0,Vegetables
+Stalk raw,12.5,2.5,0.0,0.0,0.8,2.5,Vegetables
+Chard steamed,20.0,1.3,0.0,0.0,0.9,4.7,Vegetables
+Collards,34.0,3.3,0.0,0.0,1.3,5.3,Vegetables
+Corn,92.0,3.0,1.0,0.0,0.8,21.0,Vegetables
+cooked or canned,85.0,2.5,0.0,0.0,0.8,20.5,Vegetables
+Cucumbers,12.0,0.0,0.0,0.0,0.4,2.0,Vegetables
+Dandelion greens,44.4,2.8,0.6,0.0,1.8,8.9,Vegetables
+Eggplant,16.7,1.1,0.0,0.0,0.6,5.0,Vegetables
+Endive,17.5,1.8,0.0,0.0,1.1,3.5,Vegetables
+Kale,40.9,3.6,0.9,0.0,0.8,7.3,Vegetables
+Kohlrabi,28.6,1.4,0.0,0.0,1.1,6.4,Vegetables
+"Lambs quarters, steamed",32.0,3.3,0.0,0.0,2.1,4.7,Vegetables
+Lentils,106.0,7.5,0.0,0.0,1.2,19.0,Vegetables
+Lettuce,14.0,1.0,0.0,0.0,0.5,2.0,Vegetables
+Iceberg,13.0,0.0,0.0,0.0,0.5,3.0,Vegetables
+Mushrooms canned,10.0,1.7,0.0,0.0,0.0,3.3,Vegetables
+Mustard greens,21.4,2.1,0.0,0.0,0.9,4.3,Vegetables
+Okra,32.0,1.0,0.0,0.0,1.0,7.0,Vegetables
+Onions,38.1,1.0,0.0,0.0,0.8,8.6,Vegetables
+"Raw, green",44.0,0.0,0.0,0.0,2.0,10.0,Vegetables
+Parsley,4.0,0.0,0.0,0.0,0.0,0.0,Vegetables
+Parsnips,61.3,1.3,0.6,0.0,1.9,14.2,Vegetables
+Peas,66.0,3.0,0.0,0.0,0.1,13.0,Vegetables
+"Fresh, steamed peas",70.0,5.0,0.0,0.0,2.2,12.0,Vegetables
+Split cooked peas,115.0,8.0,0.0,0.0,0.4,21.0,Vegetables
+heated peas,53.0,3.0,0.0,0.0,1.0,10.0,Vegetables
+Peppers canned,26.3,0.0,0.0,0.0,0.0,5.3,Vegetables
+"Peppers Raw, green, sweet",25.0,1.0,0.0,0.0,1.4,6.0,Vegetables
+Peppers with beef and crumbs,170.0,12.7,6.0,5.3,0.7,16.0,Vegetables
+"Potatoes, baked",100.0,2.0,0.0,0.0,0.5,22.0,Vegetables
+French-fried,258.3,1.7,11.7,5.0,0.7,33.3,Vegetables
+Potatoes Mashed with milk and butter,115.0,2.0,6.0,5.5,0.3,14.0,Vegetables
+"Potatoes, pan-tried",268.0,4.0,14.0,6.0,0.4,33.0,Vegetables
+Scalloped with cheese potatoes,145.0,6.0,8.0,7.0,0.4,14.0,Vegetables
+Steamed potatoes before peeling,80.0,2.0,0.0,0.0,0.4,19.0,Vegetables
+Potato chips,550.0,5.0,35.0,20.0,0.0,50.0,Vegetables
+Radishes,20.0,0.0,0.0,0.0,0.6,4.0,Vegetables
+Rutabagas,32.0,0.0,0.0,0.0,1.4,8.0,Vegetables
+Soybeans,130.0,11.0,5.5,0.0,1.6,10.0,Vegetables
+Spinach,26.0,3.0,0.0,0.0,1.0,3.0,Vegetables
+Squash,16.7,0.5,0.0,0.0,0.3,3.8,Vegetables
+"Winter, mashed",47.5,2.0,0.0,0.0,1.3,11.5,Vegetables
+Sweet potatoes,140.9,1.8,0.9,0.0,0.9,32.7,Vegetables
+Candied,134.3,1.1,3.4,2.9,0.9,45.7,Vegetables
+Tomatoes,20.8,0.8,0.0,0.0,0.4,3.8,Vegetables
+"Raw, 2 by 2 1/2",20.0,0.7,0.0,0.0,0.4,4.0,Vegetables
+Tomato juice,20.8,0.8,0.0,0.0,0.2,4.2,Vegetables
+Tomato catsup,88.2,0.0,0.0,0.0,0.0,23.5,Vegetables
+Turnip greens,31.0,2.8,0.7,0.0,1.2,5.5,Vegetables
+"Turnips, steamed",25.8,0.6,0.0,0.0,1.2,5.8,Vegetables
+"Watercress stems, raw",18.0,2.0,0.0,0.0,0.6,2.0,Fruits
+Apple juice canned,50.0,0.0,0.0,0.0,0.0,13.6,Fruits
+Apple vinegar,14.0,0.0,0.0,0.0,0.0,3.0,Fruits
+"Apples, raw",53.8,0.0,0.0,0.0,0.8,13.8,Fruits
+Stewed or canned,41.7,0.0,0.0,0.0,0.8,10.8,Fruits
+Apricots,88.0,0.8,0.0,0.0,0.4,22.8,Fruits
+"Dried, uncooked",293.3,5.3,0.0,0.0,1.3,66.7,Fruits
+Fresh,48.2,0.9,0.0,0.0,0.6,12.3,Fruits
+"Nectar, or juice",56.0,0.4,0.0,0.0,0.8,14.4,Fruits
+Avocado,171.3,1.9,16.7,11.1,1.7,5.6,Fruits
+Banana,56.7,0.7,0.0,0.0,0.6,15.3,Fruits
+Blackberries,59.0,1.4,0.7,0.0,4.6,13.2,Fruits
+Blueberries,98.0,0.4,0.0,0.0,0.8,26.0,Fruits
+Cantaloupe,10.5,0.3,0.0,0.0,0.6,2.4,Fruits
+Cherries,38.9,0.8,0.4,0.0,0.8,10.1,Fruits
+"Fresh, raw",57.0,0.9,0.0,0.0,0.7,13.2,Fruits
+Cranberry sauce sweetened,191.3,0.0,0.0,0.0,0.4,51.3,Fruits
+Dates,283.7,2.2,0.0,0.0,2.0,75.3,Fruits
+Figs,285.7,4.8,0.0,0.0,4.5,71.4,Fruits
+"Fresh, raw figs",78.9,1.8,0.0,0.0,0.9,19.3,Fruits
+figs Canned with syrup ,113.0,0.9,0.0,0.0,0.9,27.8,Fruits
+"Fruit cocktail, canned",76.2,0.4,0.0,0.0,0.2,19.5,Fruits
+Grapefruit sections,68.0,0.4,0.0,0.0,0.2,17.6,Fruits
+"Grapefruit, fresh, 5"" diameter",17.5,0.4,0.0,0.0,0.4,4.9,Fruits
+Grapefruit juice,40.0,0.4,0.0,0.0,0.4,9.6,Fruits
+Grapes,45.8,0.7,0.0,0.0,0.5,10.5,Fruits
+"European, as Muscat, Tokay",62.5,0.6,0.0,0.0,0.4,16.2,Fruits
+Grape juice,64.0,0.4,0.0,0.0,0.0,16.8,Fruits
+Lemon juice,24.0,0.0,0.0,0.0,0.0,8.0,Fruits
+Lemonade concentratefrozen,195.5,0.0,0.0,0.0,0.0,50.9,Fruits
+Limeade concentrate frozen,185.8,0.0,0.0,0.0,0.0,49.5,Fruits
+Olives large,110.8,1.5,15.4,13.8,1.2,4.6,Fruits
+OlivesRipe,161.5,1.5,20.0,18.5,1.5,1.5,Fruits
+"Oranges 3"" diameter",33.3,1.1,0.0,0.0,0.6,8.9,Fruits
+Orange juice,44.8,0.8,0.0,0.0,0.1,10.0,Fruits
+Frozen ,157.1,1.0,0.0,0.0,0.2,37.1,Fruits
+Papaya,37.5,0.5,0.0,0.0,0.9,9.0,Fruits
+Peaches,77.8,0.4,0.0,0.0,0.4,20.2,Fruits
+Pears,76.5,0.4,0.0,0.0,0.8,19.6,Fruits
+"Raw, 3 by 2V",54.9,0.5,0.5,0.0,1.1,13.7,Fruits
+Persimmons,60.0,0.8,0.0,0.0,1.6,16.0,Fruits
+Pineapple,77.9,0.0,0.0,0.0,0.3,21.3,Fruits
+Pineapple Crushed,78.8,0.4,0.0,0.0,0.3,21.2,Fruits
+"Raw, diced",53.6,0.7,,0.0,0.4,13.6,Fruits
+Pineapple juice,48.0,0.4,0.0,0.0,0.1,12.8,Fruits
+Plums,72.3,0.4,0.0,0.0,0.3,19.5,Fruits
+"Raw, 2"" diameter",50.0,0.0,0.0,0.0,0.3,11.7,Fruits
+Prunes,111.1,1.1,0.4,0.0,0.3,30.0,Fruits
+Prune juice,70.8,0.4,0.0,0.0,0.3,18.8,Fruits
+Raisins,261.4,2.3,0.0,0.0,0.8,93.2,Fruits
+Raspberries,100.0,0.0,0.0,0.0,2.0,25.0,Fruits
+"Raw, red",57.0,0.0,0.0,0.0,5.0,14.0,Fruits
+Rhubarb sweetened,142.6,0.4,0.0,0.0,0.7,36.3,Fruits
+Strawberries,106.6,0.4,0.0,0.0,0.6,26.4,Fruits
+Raw,36.2,0.0,0.0,0.0,1.3,8.1,Fruits
+Tangerines,35.1,0.9,0.0,0.0,0.9,8.8,Fruits
+Watermelon,13.0,0.2,0.1,0.0,0.4,3.1,Fruits
+Biscuits,342.1,7.9,10.5,7.9,0.0,47.4,"Breads, cereals, fastfood,grains"
+"Bread, cracked wheat",260.9,8.7,4.3,4.3,0.4,52.2,"Breads, cereals, fastfood,grains"
+Rye,239.1,8.7,4.3,4.3,0.4,52.2,"Breads, cereals, fastfood,grains"
+Corn bread ground meal,200.0,6.0,8.0,4.0,0.6,30.0,"Breads, cereals, fastfood,grains"
+Cornflakes,440.0,8.0,0.0,0.0,0.4,100.0,"Breads, cereals, fastfood,grains"
+Corn grits cooked,49.6,3.3,0.0,0.0,0.1,11.2,"Breads, cereals, fastfood,grains"
+Corn meal,305.1,7.6,3.4,1.7,1.4,62.7,"Breads, cereals, fastfood,grains"
+Crackers,392.9,7.1,7.1,0.0,0.0,71.4,"Breads, cereals, fastfood,grains"
+"Soda, 2 1/2 square",409.1,9.1,9.1,0.0,0.0,72.7,"Breads, cereals, fastfood,grains"
+Farina,44.1,1.3,0.0,0.0,3.4,9.2,"Breads, cereals, fastfood,grains"
+Flour,418.2,35.5,20.0,0.0,2.6,30.0,"Breads, cereals, fastfood,grains"
+Wheat (all purpose),363.6,10.9,0.9,0.0,0.3,76.4,"Breads, cereals, fastfood,grains"
+Wheat (whole),325.0,10.8,1.7,0.0,2.3,65.8,"Breads, cereals, fastfood,grains"
+Macaroni,110.7,3.6,0.7,0.0,0.1,22.9,"Breads, cereals, fastfood,grains"
+Baked with cheese,215.9,8.2,11.4,10.9,0.0,20.0,"Breads, cereals, fastfood,grains"
+Muffins,281.2,8.3,10.4,8.3,0.0,39.6,"Breads, cereals, fastfood,grains"
+Noodles,125.0,4.4,1.2,1.2,0.1,23.1,"Breads, cereals, fastfood,grains"
+Oatmeal,63.6,2.1,1.3,0.8,1.9,11.0,"Breads, cereals, fastfood,grains"
+"Pancakes 4"" diam.",231.5,6.5,8.3,0.0,0.1,25.9,"Breads, cereals, fastfood,grains"
+"Wheat, pancakes 4"" diam.",231.5,6.5,8.3,0.0,0.1,25.9,"Breads, cereals, fastfood,grains"
+"Pizza 14"" diam.",240.0,10.7,8.0,6.7,0.0,30.7,"Breads, cereals, fastfood,grains"
+Popcorn salted,542.9,10.7,25.0,7.1,1.8,71.4,"Breads, cereals, fastfood,grains"
+Puffed rice,392.9,0.0,0.0,0.0,0.0,85.7,"Breads, cereals, fastfood,grains"
+Puffed wheat presweetened,375.0,3.6,0.0,0.0,2.1,92.9,"Breads, cereals, fastfood,grains"
+Rice,359.6,7.2,1.4,0.0,0.6,74.0,"Breads, cereals, fastfood,grains"
+Converted,362.0,7.5,0.0,0.0,0.2,75.9,"Breads, cereals, fastfood,grains"
+White,362.3,7.3,0.0,0.0,0.2,78.5,"Breads, cereals, fastfood,grains"
+Rice flakes,383.3,6.7,0.0,0.0,0.3,86.7,"Breads, cereals, fastfood,grains"
+Rice polish,264.0,12.0,12.0,0.0,2.4,56.0,"Breads, cereals, fastfood,grains"
+Rolls,822.0,6.0,24.0,22.0,0.2,46.0,"Breads, cereals, fastfood,grains"
+of refined flour,302.6,7.9,5.3,5.3,0.0,52.6,"Breads, cereals, fastfood,grains"
+whole-wheat,255.0,10.0,2.5,0.0,0.2,50.0,"Breads, cereals, fastfood,grains"
+Spaghetti with meat sauce,114.0,5.2,4.0,2.4,0.2,14.0,"Breads, cereals, fastfood,grains"
+with tomatoes and cheese,84.0,2.4,2.0,1.2,0.2,14.4,"Breads, cereals, fastfood,grains"
+Spanish rice,86.8,1.6,1.6,0.0,0.5,16.0,"Breads, cereals, fastfood,grains"
+Shredded wheat biscuit,357.1,10.7,3.6,0.0,2.5,82.1,"Breads, cereals, fastfood,grains"
+Waffles,320.0,10.7,12.0,1.3,0.1,40.0,"Breads, cereals, fastfood,grains"
+Wheat germ,360.3,25.0,10.3,4.4,3.7,50.0,"Breads, cereals, fastfood,grains"
+Wheat-germ cereal toasted,400.0,30.8,10.8,4.6,3.8,55.4,"Breads, cereals, fastfood,grains"
+Wheat meal cereal unrefined,343.3,13.3,3.3,0.0,2.3,83.3,"Breads, cereals, fastfood,grains"
+"Wheat, cooked",137.5,6.0,0.5,0.0,2.2,17.5,"Breads, cereals, fastfood,grains"
+Bean soups,76.0,3.2,2.0,1.6,0.2,12.0,Soups
+Beef soup,40.0,2.4,1.6,1.6,0.2,4.4,Soups
+Bouillon,10.0,2.1,0.0,0.0,0.0,0.0,Soups
+chicken soup,30.0,1.6,0.8,0.8,0.0,4.0,Soups
+Clam chowder,33.3,2.0,0.8,3.1,0.2,4.7,Soups
+Cream soups,78.4,2.7,4.7,4.3,0.5,7.1,Soups
+Noodle,46.0,2.4,1.6,1.2,0.1,5.2,Soups
+Split-pea soup,58.8,3.2,1.2,1.2,0.2,10.0,Soups
+Tomato soup,71.4,2.4,2.9,2.4,0.2,9.0,Soups
+Vegetable,32.0,1.6,0.8,0.8,0.0,5.6,Soups
+Apple betty,150.0,1.0,4.0,0.0,0.5,29.0,"Desserts, sweets"
+Bread pudding,187.0,5.5,6.0,5.5,0.1,28.0,"Desserts, sweets"
+Cakes,275.0,7.5,0.0,0.0,0.0,57.5,"Desserts, sweets"
+Chocolate fudge,350.0,4.2,11.7,10.0,0.2,58.3,"Desserts, sweets"
+Cupcake,320.0,6.0,6.0,4.0,0.0,62.0,"Desserts, sweets"
+Fruit cake,350.0,6.7,13.3,10.0,0.7,56.7,"Desserts, sweets"
+Gingerbread,327.3,3.6,12.7,10.9,0.0,50.9,"Desserts, sweets"
+"Plain, with no icing",327.3,7.3,9.1,7.3,0.0,56.4,"Desserts, sweets"
+Sponge cake,287.5,7.5,5.0,5.0,0.0,55.0,"Desserts, sweets"
+Candy,416.0,0.0,12.0,12.0,0.0,76.0,"Desserts, sweets"
+Chocolate creams,433.3,0.0,13.3,13.3,0.0,80.0,"Desserts, sweets"
+Fudge,411.1,0.0,13.3,12.2,0.1,88.9,"Desserts, sweets"
+Hard candies,321.4,0.0,0.0,0.0,0.0,100.0,"Desserts, sweets"
+Marshmallows,326.7,3.3,0.0,0.0,0.0,76.7,"Desserts, sweets"
+Milk chocolate,517.9,3.6,10.7,10.7,0.4,78.6,"Desserts, sweets"
+Chocolate syrup,200.0,0.0,0.0,0.0,0.0,55.0,"Desserts, sweets"
+Doughnuts,409.1,6.1,21.2,12.1,0.0,51.5,"Desserts, sweets"
+"Gelatin, made with water",64.9,1.7,0.0,0.0,0.0,15.1,"Desserts, sweets"
+Honey,285.7,0.0,0.0,0.0,0.0,71.4,"Jams, Jellies"
+Ices,78.0,0.0,0.0,0.0,0.0,32.0,"Desserts, sweets"
+preserves,275.0,0.0,0.0,0.0,0.0,70.0,"Jams, Jellies"
+Jellies,250.0,0.0,0.0,0.0,0.0,65.0,"Jams, Jellies"
+Cane Syrup,250.0,0.0,0.0,0.0,0.0,65.0,"Jams, Jellies"
+"9"" diam. pie",244.4,2.2,9.6,8.1,0.1,39.3,"Desserts, sweets"
+Cherry Pie,251.9,2.2,9.6,8.1,0.1,40.7,"Desserts, sweets"
+Lemon meringue,250.0,3.3,10.0,8.3,0.1,37.5,"Desserts, sweets"
+Mince,251.9,2.2,6.7,5.9,0.5,45.9,"Desserts, sweets"
+Pumpkin Pie,203.8,3.8,9.2,8.5,6.2,26.2,"Desserts, sweets"
+Puddings Sugar,385.0,0.0,0.0,0.0,0.0,99.5,"Desserts, sweets"
+3 teaspoons sugar,416.7,0.0,0.0,0.0,0.0,100.0,"Desserts, sweets"
+"Brown, firm-packed, dark sugar",370.5,0.0,0.0,0.0,0.0,95.5,"Jams, Jellies"
+Syrup,250.0,0.0,0.0,0.0,0.0,62.5,"Jams, Jellies"
+table blends sugar,275.0,0.0,0.0,0.0,0.0,72.5,"Jams, Jellies"
+Tapioca cream pudding,134.0,4.0,4.0,3.6,0.0,16.8,"Desserts, sweets"
+Almonds,607.1,18.6,54.3,40.0,2.6,18.6,Seeds and Nuts
+roasted and salted,627.1,18.6,57.1,44.3,2.6,18.6,Seeds and Nuts
+Brazil nuts,652.9,14.3,67.1,44.3,2.9,10.0,Seeds and Nuts
+Cashews,560.0,17.1,45.7,40.0,1.3,28.6,Seeds and Nuts
+coconut sweetened,548.0,2.0,40.0,38.0,4.0,52.0,Seeds and Nuts
+Peanut butter,600.0,24.0,50.0,34.0,1.8,18.0,Seeds and Nuts
+"Peanut butter, natural",568.0,26.0,48.0,20.0,1.8,16.0,Seeds and Nuts
+Peanuts,580.0,26.0,50.0,32.0,2.4,18.0,Seeds and Nuts
+Pecans,659.6,9.6,67.3,48.1,2.1,13.5,Seeds and Nuts
+Sesame seeds,560.0,18.0,48.0,26.0,6.2,20.0,Seeds and Nuts
+Sunflower seeds,560.0,24.0,52.0,14.0,3.8,20.0,Seeds and Nuts
+Walnuts,650.0,14.0,64.0,14.0,2.0,16.0,Seeds and Nuts
+Beer,47.5,0.0,0.0,0.0,0.0,1.7,"Drinks,Alcohol, Beverages"
+Gin,250.0,0.0,0.0,0.0,0.0,0.0,"Drinks,Alcohol, Beverages"
+Wines,136.7,0.0,0.0,0.0,0.0,7.5,"Drinks,Alcohol, Beverages"
+Table (12.2% alcohol),83.3,0.0,0.0,0.0,0.0,4.2,"Drinks,Alcohol, Beverages"
+Carbonated drinks Artificially sweetened,0.0,0.0,0.0,0.0,0.0,0.0,"Drinks,Alcohol, Beverages"
+Club soda,0.0,0.0,0.0,0.0,0.0,0.0,"Drinks,Alcohol, Beverages"
+Cola drinks,39.6,0.0,0.0,0.0,0.0,11.0,"Drinks,Alcohol, Beverages"
+Fruit-flavored soda,46.5,0.0,0.0,0.0,0.0,12.1,"Drinks,Alcohol, Beverages"
+Ginger ale,30.3,0.0,0.0,0.0,0.0,8.1,"Drinks,Alcohol, Beverages"
+Root beer,40.5,0.0,0.0,0.0,0.0,10.1,"Drinks,Alcohol, Beverages"
+Coffee,1.3,0.0,0.0,0.0,0.0,0.4,"Drinks,Alcohol, Beverages"
+Tea,1.7,0.0,0.0,0.0,0.0,0.4,"Drinks,Alcohol, Beverages"

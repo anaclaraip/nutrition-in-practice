@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- this code starts the html and specifies that it's in English-->
+<!--I decided to code my website with external css for organisation purposes-->
+  <link rel="stylesheet" href="style.css"> <!--the rel will tell the browser the linked file is a style sheet and the href specifies the path of the 
+  CSS file from the html-->
+  <link rel="stylesheet" href="accordionStyle.css">
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-chubby/css/uicons-solid-chubby.css'>
+
+
+<!--The <head> element is a container for metadata, or data about data, of html such as the document title, character set, styles, scripts, and other
+ meta information-->
+<head>
+<!--The <title> element is required in all html documents. It defines the title of the document and it must be text-only. It's shown in the browser's
+ title bar or in the page's tab.-->
+<title>Course Work Project</title>
+
+<!--The <meta> element is used to specify the character set, page description, keywords, author of the document, and viewport settings.
+ The metadata will not be displayed on the page, but is used by browsers (how to display content or reload page), by search engines (keywords), and other
+ web services.-->
+ 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1"> 
+
+</head>
+<body>
+
+<div class="header">
+  <h1>Health Goals Through Nutrition</h1>
+  <p>A tool to help you achieve your <b>healthgoals</b> and <b>learn</b> more about nutrition.</p>
+</div>
+
+<div class="navbar">
+  <a href="#" class="active" > <i class="fi fi-bs-home" ></i> Home Page</a>
+  <a href="myProfile.html" target="_blank">My Profile</a>
+  <a href="#learn-section" >Learn</a>
+  <a href="../Report/index.html" target="_blank" class="right">Project Report</a>
+</div>
+
+<div class="row">
+  <div class="side">
+    <h2> <i class="fi fi-sc-heart"></i> Favourites <i class="fi fi-sc-heart"></i> </h2>
+	<div class="login-container">
+    <form action="/action_page.php">
+      <input type="text" placeholder="Username" name="username">
+      <button type="submit">Enter</button>
+    </form>
+    </div>
+	<br>
+	<h5>My <b>Top 10</b> Favourite Foods:</h5>
+    <p>{username}'s Top 10 Favourite Foods:</p>
+      <embed style="width:300px;height:200px;float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	   type="image/svg+xml" src="./top_satfat.svg">
+	<br>
+	<h5>The <b>Users'</b> Favourites:</h5>
+    <p>Top 10 favourite foods most popular amongst all Users:</p>
+      <embed style="width:300px;height:200px;float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	   type="image/svg+xml" src="./top_fiber.svg">
+	<h3>The graph above changes everytime new inputs are added by users.</h3>
+    <p>Is one of your favourite foods here?</p>
+  </div>
+  
+  
+  <div class="main">
+    <h2>How the website works:</h2>
+    <h5><ul>
+	  <li>On the navigation bar, you can click on the Home Icon on the far left if you wish to come back here after scrolling down the website. 
+	  </li>
+	  <li>Click on “My Profile” to input your chosen username, your chosen daily calorie intake and pick your Top 10 Favourite Foods from a list of around 300 different foods!!! 
+	  </li>
+	    <li>This information together with a ranking of all users’ favourite foods will be displayed on the “Favourites” section located on the left after writing your username you chose in “My Profile”. 
+	    </li>
+	  <li>If you don’t know what your Daily Calorie intake is yet or feel indecisive when choosing your foods, you can click on the “Learn” section on the nav. bar or you can scroll down and find out more about nutrition and how it can help you achieve your personal health goals ;)
+	  </li>
+	  <li>The ”Project Report” button on the far right contains all the processes to make this website as functional as possible according to the brief requirements.
+	  </li>
+	</ul></h5>
+	<p></p>
+  <div id="learn-section">
+    <br>
+	<h3>Nutrition and Health Goals:</h3>
+	<h5>“A healthy diet helps to protect against malnutrition in all its forms, as well as noncommunicable diseases (not passed from person to person), including diabetes, heart disease, stroke and cancer.”- The World Health Organisation, 29/04/2020 
+	</h5>
+	<br>
+	<h5>My goal for this website is to assist an average person in learning more about the basics of nutrition by offering an interactive system that will hopefully help you to make better food choices and review your personal eating customs. 
+	<br>
+	<h5>What is Body Mass Index?</h5>
+	<ul>
+	 <li>Body Mass Index (BMI) is a measurement of body fat based on height and weight.</li>
+	 <li>BMI also helps determine if a person is underweight, normal weight, overweight, or obese.</li>
+	 <li>It provides us with an estimate amount of calories to consume per day, depending on the factors above, your weight goal and, more importantly, your level of physical activity.</li>
+     <li>Calculate your BMI below to find out how many calories you should be consuming per day:</li>
+	 <li><a style="text-weight:bold;color:black;background-color:yellow;" href="https://www.calculator.net/bmi-calculator.html" target="blank">BMICalculator.net</a></li>
+	 <br>
+	<h5>What are Calories?</h5>
+	  <li>Calories are the units of energy in foods and drinks.</li>
+	  <li>Although we should all be attentive our energy intake vs output, calories are specially important for those who wish to either gain or lose weight as the results are directly affected and dependant on the caloric consumption.</li>
+	  <li>If your goal is to lose weight, it's important to ensure you are burning more calories than you're consuming. Based on the 1st Bar Chart below, some recommendation based on my analysis of these low calorie options are: Carbonated drinks, Coffee, Tea, Mushrooms, Cantaloupe and Cucumbers.</li>
+	  <li>If your goal is to gain weight, it's important to ensure you are consuming more calories than you're burning. Based on the 2nd Bar Chart below, some recommendations based on my analysis of these high calorie options are: Lard, Mayonnaise, Butter, Margarine, Olive and Corn Oil.</li>		
+		<embed style="width:45%;text-align:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+			type="image/svg+xml" src="./low_kcals.svg">
+	  	<embed style="width:45%;float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+			type="image/svg+xml" src="./top_kcals.svg">
+	</ul> 
+	</h5>
+	<br>
+   <div style="size:300px;" id="food-groups">
+    <h3>What are The Food Groups?</h3>
+  
+    <div style="padding:30px;" id="FoodCategories" class="tabcontent">
+        <h1>Food Categories</h1>
+        <p>The variety of foods we eat is also a critical part of our diets. In this session, you'll visualize which macros the food groups are composed of. Click on image below to visit the HSE Healthy Eating Guidelines:</p>
+		<p> <a href="https://www.hse.ie/eng/about/who/healthwellbeing/our-priority-programmes/heal/healthy-eating-guidelines/"
+		target="blank">
+		<img src="https://www.safefood.net/getmedia/795892bf-6be3-4e7d-8de3-6e36eb10174f/food-pyramid1.jpg?w=1191&h=596&ext=.jpg&width=1360&resizemode=force"
+		width="80%" height="80%" style="border-radius:3px; border:none;"> </a></p>
+    </div>
+
+    <div id="Meats" class="tabcontent">
+        <h1>Meats and Poultry</h1>
+        <p>The Pie Chart below shows us Meats are mostly composed of Proteins and Fats.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Meat,%20Poultry_pie.svg">
+    </div>
+
+    <div id="Grains" class="tabcontent">
+        <h1>Grains, Breads, Cereals & Fastfoods</h1>
+        <p>The Pie Chart below shows us the majority of "Grains" are composed of Carbohydrates, around 1/8 of Carbs and 1/8 of Fats.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Breads,%20cereals,%20fastfood,grains_pie.svg">
+    </div>
+
+    <div id="Seeds" class="tabcontent">
+        <h1>Seeds & Nuts</h1>
+        <p>The Pie Chart below shows us the majority of "Seeds" are composed of Fats and Sat. Fats, around 1/8 of Carbs and 1/8 of Proteins.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Seeds%20and%20Nuts_pie.svg">
+	</div>
+
+    <div id= "Jams" class="tabcontent">
+        <h1>Jams & Jellies</h1>
+        <p>This category is composed of just Carbohydrates.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Jams,%20Jellies_pie.svg">
+   </div>
+
+    <div id= "FatsOilsShortenings" class="tabcontent">
+        <h1>Fats, Oils, Shortenings</h1>
+        <p>As expected, the main macronutrient in this Category is fats.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Fats,%20Oils,%20Shortenings_pie.svg">
+    </div>
+
+    <div id="Soups" class="tabcontent">
+        <h1>Soups</h1>
+        <p>Soups are considered well balanced as they are composed by 1/2 Carbohydrates, 1/4 Proteins and 1/4 Fats.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Soups_pie.svg">
+    </div>
+
+    <div id="Drinks" class="tabcontent">
+        <h1>This category is composed of just Carbohydrates.</h1>
+        <p>Types of Drinks.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Drinks,Alcohol,%20Beverages_pie.svg">
+    </div>
+
+    <div id="Dairy" class="tabcontent">
+        <h1>Dairy</h1>
+        <p>Dairy Products are composed of 1/2 Fats & Sat. Fats, 1/4 Carbohydrates and 1/4 Proteins.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Dairy%20products_pie.svg">
+    </div>
+
+    <div id="DessertsSweets" class="tabcontent">
+        <h1>Desserts & Sweets</h1>
+        <p>Desserts and Sweets are shown to be extremely high in carbs and fats and, despite having some, very low in Proteins.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Desserts,%20sweets_pie.svg">
+    </div>
+
+    <div id="FishSeafood" class="tabcontent">
+        <h1>Fish, Seafood</h1>
+        <p>Fish and Seafood is shown to be extremely high in protein with the addition of some healthy fats.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Fish,%20Seafood_pie.svg">
+    </div>
+
+    <div id="Fruits" class="tabcontent">
+        <h1>Fruits</h1>
+        <p>Fruits are made up of basically only carbs but the 1/8 remainder is composed equally of the other macros.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Fruits_pie.svg">
+    </div>
+
+    <div id="Vegetables" class="tabcontent">
+        <h1>Vegetables</h1>
+        <p>Vegetables are shown to be composed of 2/3 Carbs, 1/6 Proteins and 1/6 of the other macros displayed.</p>
+        <embed  width="80%" height="500px" style="float:center;margin:3px;border-style:solid;border-color:#salmon;border-width:2px;border-radius:5px;" 
+	    type="image/svg+xml" src="./Vegetables_pie.svg">
+    </div>
+
+    <button class="tablink" onclick="openCategory('FoodCategories', this, '#8fbc8f')" id="defaultOpen">Category</button>
+    <button class="tablink" onclick="openCategory('Meats', this, '#cd754c')">Meats</button>
+    <button class="tablink" onclick="openCategory('Grains', this, '#edc478')">Grains</button>
+    <button class="tablink" onclick="openCategory('Seeds', this, '#e4c49b')">Seeds</button>
+    <button class="tablink" onclick="openCategory('Jams', this, '#ffc966')">Jams</button>
+    <button class="tablink" onclick="openCategory('FatsOilsShortenings', this,'#ffff99')" >Fats</button>
+    <button class="tablink" onclick="openCategory('Soups', this, '#98fb98')">Soups</button>
+    <button class="tablink" onclick="openCategory('Drinks', this, '#cfb0cf')">Drinks</button>
+    <button class="tablink" onclick="openCategory('Dairy', this, '#91a8ee')">Dairy</button>
+    <button class="tablink" onclick="openCategory('DessertsSweets', this, '#ff99ff')" >Sweets</button>
+    <button class="tablink" onclick="openCategory('FishSeafood', this, '#9fc4c6')">Seafood</button>
+    <button class="tablink" onclick="openCategory('Fruits', this, '#ff4d67')">Fruits</button>
+    <button class="tablink" onclick="openCategory('Vegetables', this, '#8cff1a')">Veggies</button>
+   </div>
+  
+	<br>
+    <h3>What are Macro Nutrients?</h3>
+    <h5> Macronutrients, or “macros,” are nutrients your body needs in large amounts to function optimally. Carbs, protein, and fat are the three main macros. </h5>
+	<h4> The calorie content of each macronutrient is:
+	<ul>
+	<li style="color:#a0522d;background-color:#f4e0d7;"><b style= "color:#a0522d;">Protein:</b><b style="color:black;"> 4 calories per gram.</b></li>
+	<li style="color:#ff69b4;background-color:#ffe6f2;"><b style="color:#ff69b4;">Carbs:</b><b style="color:black;">4 calories per gram.</b></li>
+	<li style="color:#e6e600;background-color:#ffff99;"><b style="color:#e6e600;">Fat:</b><b style="color:black;"> 9 calories per gram.</b></li>
+	</ul> </h4>
+
+    <button class="accordion1">Proteins</button>
+    <div class="panel">
+      <p></p>
+      <embed style="width:400px;height:350px;float:right;margin:30px;border-style:solid;border-color:maroon;border-width:3px;border-radius:5px;" 
+	  type="image/svg+xml" src="./top_protein.svg">
+	  <div class="fakeimg1">Based on the charts, it's recommended to increase intake of foods like Chicken Breast, Tuna, Lean Ground Beef and Skimmed milk if aiming for a diet Higher in Protein, for example. Remember to pair that with fiber rich foods also in order to keep your guts working as they should.</div>
+    </div>
+
+    <button class="accordion2">Carbohydrates</button>
+    <div class="panel">
+      <p></p>
+      <embed style="width:400px;height:350px;float:left;margin:30px;border-style:solid;border-color:#ff69b4;border-width:3px;border-radius:5px;" 
+	  type="image/svg+xml" src="./top_carbs.svg">
+	  <div class="fakeimg2">Based on the charts, it's recommended to decrease intake of foods like Cornflakes, Hard Candies, Sugar Pudding and fudge if aiming for a diet lower in Carbohydrates, for example. Remember to pair that with Protein rich foods also in order to keep your diet sustainable and balanced.</div>
+	</div>
+
+    <button class="accordion3">Fats</button>
+    <div class="panel">
+      <p></p>
+	  <embed style="width:400px;height:350px; float:right;margin:30px;border-style:solid;border-color:#ffff4d;border-width:3px;border-radius:5px;" 
+	  type="image/svg+xml" src="./top_fats.svg">
+      <div class="fakeimg3">Recommended decrease intake of foods such as Margarine, Mayonnaise, Margarine and Pecans if you suffer from any heart disease or high cholestherol. Remember you still need all macronutrients, including fats, in moderation in order to get or remain healthy:) </div>
+	</div>
+ </div>
+
+  <script>
+  // I learned about this according style menu in W3Schools and used it to show 
+    var acc = document.getElementsByClassName("accordion1");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function() {
+        this.classList.toggle("active1");
+        var panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        } 
+      });
+    }
+	
+	var acc = document.getElementsByClassName("accordion2");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function() {
+        this.classList.toggle("active2");
+        var panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        } 
+      });
+    }
+	
+	var acc = document.getElementsByClassName("accordion3");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function() {
+        this.classList.toggle("active3");
+        var panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        } 
+      });
+    }
+
+  </script>
+  
+   <script>
+   // I also learned about this category style in W3Schools to show or hide different sections with the graphs in them
+   // I call this when I click in each of the categories, such as Fruit, to make the other ones not be displayed and display only the selected DIV
+function openCategory(foodtypeName, elmnt, color) {
+    var i, tabcontent, tablinks;
+    
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    tablinks = document.getElementsByClassName("tablink");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].style.backgroundColor = "";
+    }
+
+    var selectedTab = document.getElementById(foodtypeName);
+    selectedTab.style.display = "block";
+    selectedTab.style.backgroundColor = color;
+    elmnt.style.backgroundColor = color;
+}
+
+document.getElementById("defaultOpen").click();
+   </script>
+
+  </div>
+  </div>
+
+<div class="footer">
+  <h2>Thank you for your visit!</h2>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick Items & Display Graph</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .items { display: flex; flex-wrap: wrap; justify-content: center; }
+        .item { margin: 5px; padding: 10px; border: 1px solid black; cursor: pointer; }
+        .selected { background-color: lightgreen; }
+    </style>
+</head>
+<body>
+
+    <h2>Select 10 Items</h2>
+    <div id="items" class="items"></div>
+    <button onclick="submitSelection()">Submit</button>
+
+    <h2>Stored Data Graph</h2>
+    <canvas id="myChart"></canvas>
+
+    <script>
+        const selectedItems = new Set();
+        const itemsContainer = document.getElementById("items");
+
+        // Fetch dataset from the backend
+        async function loadItems() {
+            const response = await fetch("/dataset");
+            const data = await response.json();
+            displayItems(data.items);
+        }
+
+        function displayItems(items) {
+            items.forEach(item => {
+                const div = document.createElement("div");
+                div.classList.add("item");
+                div.innerText = item;
+                div.onclick = () => toggleSelection(item, div);
+                itemsContainer.appendChild(div);
+            });
+        }
+
+        function toggleSelection(item, element) {
+            if (selectedItems.has(item)) {
+                selectedItems.delete(item);
+                element.classList.remove("selected");
+            } else if (selectedItems.size < 10) {
+                selectedItems.add(item);
+                element.classList.add("selected");
+            } else {
+                alert("You can only select 10 items!");
+            }
+        }
+
+        // Send selected data to backend
+        async function submitSelection() {
+            if (selectedItems.size !== 10) {
+                alert("Please select exactly 10 items.");
+                return;
+            }
+            await fetch("/store", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items: Array.from(selectedItems) })
+            });
+            alert("Data saved! Reload to see graph.");
+            loadGraph();
+        }
+
+        // Fetch stored data and display graph
+        async function loadGraph() {
+            const response = await fetch("/data");
+            const data = await response.json();
+
+            const ctx = document.getElementById("myChart").getContext("2d");
+            new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: data.items,
+                    datasets: [{
+                        label: "Selected Items",
+                        data: Array(data.items.length).fill(1),
+                        backgroundColor: "blue"
+                    }]
+                }
+            });
+        }
+
+        loadItems();  // Load items from CSV on page load
+        loadGraph();  // Load graph on page load
+    </script>
+
+</body>
+</html>

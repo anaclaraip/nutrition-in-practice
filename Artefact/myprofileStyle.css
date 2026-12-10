@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Candara, Helvetica, sans-serif;
+  margin: 0;
+}
+
+.navbar .login-container {
+  float: center;
+  margin:100px;
+}
+
+body {
+    font-family: Candara;
+    color: #333;
+	background-color: #fdf5e6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+form {
+    background-color: #ffe6ee;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #8e600b;
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+#foodOptions {
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 300px;
+    margin-bottom: 20px;
+    background-color: #fff0f5;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#foodOptions label {
+    font-weight: normal;
+    margin: 5px 0;
+}
+
+#foodOptions input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+button {
+    width: 100%;
+    background-color: #ff3355;
+    color: white;
+    padding: 10px;
+    font-size: 1em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+	font-family: Candara;
+}
+
+button:hover {
+    background-color: #ff8095;
+}
+
+button:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+
+#summary {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8ecf8;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#summary h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+#summary p {
+    font-size: 1em;
+    color: #555;
+}
+
+canvas {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
