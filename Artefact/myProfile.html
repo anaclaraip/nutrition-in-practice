@@ -9,66 +9,80 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="myprofileStyle.css">
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="header header-small">
-  <h1>My Profile</h1>
-  <p>Your daily calorie goal and your Top 10 favourite foods.</p>
+  <div class="header-inner">
+    <p class="eyebrow">Your profile</p>
+    <h1>My Profile</h1>
+    <p class="tagline">Your daily calorie goal and your Top 10 favourite foods.</p>
+  </div>
 </header>
 
-<nav class="navbar">
-  <a href="artefact.html"><i class="fi fi-bs-home"></i> Home</a>
-  <a href="myProfile.html" class="active">My Profile</a>
-  <a href="artefact.html#learn-section">Learn</a>
-  <a href="artefact.html#calculator">Calorie Calculator</a>
-  <a href="explore.html" class="right">Explore the Data</a>
+<nav class="navbar" aria-label="Main">
+  <a class="brand" href="artefact.html"><img src="favicon.png" alt="" width="26" height="26"> Home</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="artefact.html">Home</a>
+    <a href="myProfile.html" class="active" aria-current="page">My Profile</a>
+    <a href="artefact.html#learn-section">Learn</a>
+    <a href="artefact.html#calculator">Calorie Calculator</a>
+    <a href="explore.html" class="nav-cta">Explore the Data</a>
+  </div>
 </nav>
 
-<div class="profile-page">
+<main class="profile-page" id="main-content">
   <form id="food-form" class="profile-form" novalidate>
     <p class="storage-note" id="storage-note"></p>
 
     <div class="field">
-      <label for="username">1. Username</label>
+      <label for="username"><span class="step-num">1</span> Username</label>
       <input type="text" id="username" required pattern="[A-Za-z0-9]{3,20}" autocomplete="off"
              placeholder="3-20 letters or numbers">
       <p class="hint" id="username-hint">Already have a profile? Type your username and it will be loaded so you can edit it.</p>
     </div>
 
     <div class="field">
-      <label for="calories">2. Daily calorie goal (kcal)</label>
+      <label for="calories"><span class="step-num">2</span> Daily calorie goal (kcal)</label>
       <input type="number" id="calories" required min="800" max="10000" step="1" placeholder="e.g. 2000">
       <p class="hint">Not sure? Use the <a href="artefact.html#calculator">Calorie Calculator</a>.</p>
     </div>
 
     <fieldset class="field">
-      <legend>3. Health goal</legend>
-      <label class="radio"><input type="radio" name="goal" value="lose"> Lose weight</label>
-      <label class="radio"><input type="radio" name="goal" value="maintain" checked> Maintain weight</label>
-      <label class="radio"><input type="radio" name="goal" value="gain"> Gain weight / muscle</label>
+      <legend><span class="step-num">3</span> Health goal</legend>
+      <div class="goal-cards">
+        <label class="radio goal-card"><input type="radio" name="goal" value="lose"><span class="goal-emoji" aria-hidden="true">📉</span> Lose weight</label>
+        <label class="radio goal-card"><input type="radio" name="goal" value="maintain" checked><span class="goal-emoji" aria-hidden="true">⚖️</span> Maintain weight</label>
+        <label class="radio goal-card"><input type="radio" name="goal" value="gain"><span class="goal-emoji" aria-hidden="true">💪</span> Gain weight / muscle</label>
+      </div>
     </fieldset>
 
     <div class="field">
-      <label for="food-search">4. Your favourite foods <span id="food-count" class="count">0 / 10</span></label>
+      <label for="food-search"><span class="step-num">4</span> Your favourite foods <span id="food-count" class="count">0 / 10</span></label>
       <div id="chosen" class="chosen" aria-live="polite"></div>
-      <input type="search" id="food-search" placeholder="Search foods, e.g. chicken">
-      <select id="food-category" aria-label="Filter by food group">
-        <option value="">All food groups</option>
-      </select>
+      <div class="food-filters">
+        <input type="search" id="food-search" placeholder="Search foods, e.g. chicken">
+        <select id="food-category" aria-label="Filter by food group">
+          <option value="">All food groups</option>
+        </select>
+      </div>
       <div id="food-options" class="food-options"></div>
     </div>
 
     <div id="form-error" class="form-error" role="alert"></div>
-    <button type="submit">Save my profile</button>
+    <button type="submit" class="save-btn">Save my profile</button>
     <div id="form-success" class="form-success" aria-live="polite"></div>
   </form>
-</div>
+</main>
 
 <script src="js/data.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/nutrition.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/profile.js"></script>
 </body>
 </html>

@@ -17,13 +17,7 @@ import os
 import re
 import pandas as pd
 import pygal
-from pygal.style import Style
-
-# pygal looks for its "style.css" in the current folder first. This folder has
-# the website's style.css, so pygal must be given the full path to its own CSS,
-# otherwise the charts lose their colours.
-PYGAL_CSS = ["file://" + os.path.join(os.path.dirname(pygal.__file__), "css", name)
-             for name in ("style.css", "graph.css")]
+from chartStyle import PYGAL_CSS, make_style  # shared fonts and colours
 
 KCAL_PER_GRAM = {"Protein": 4, "Carbs": 4, "Fat": 9}
 COLOURS = ("#a0522d", "#d6408c", "#c9a400")  # protein, carbs, fat (same as website)
@@ -37,9 +31,7 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
-style = Style(colors=COLOURS, background="white", plot_background="white",
-              font_family="Candara, Helvetica, sans-serif",
-              title_font_size=18, legend_font_size=14, value_font_size=14)
+style = make_style(COLOURS)
 
 summary = {}
 for group in df["Category"].unique():
@@ -52,8 +44,10 @@ for group in df["Category"].unique():
     summary[group] = {"file": f"charts/pie_{slug(group)}.svg", "foods": int(len(group_data)),
                       "shares": shares}
 
-    chart = pygal.Pie(style=style, css=PYGAL_CSS, inner_radius=0.4, print_values=True, height=420)
-    chart.title = f"{group}: % of calories from each macro"
+    chart = pygal.Pie(style=style, css=PYGAL_CSS, inner_radius=0.45, print_values=True, height=420,
+                      legend_at_bottom=True, legend_at_bottom_columns=3, margin=14)
+    # The website shows the group name next to the chart, so the title stays short.
+    chart.title = "% of calories from each macro"
     chart.value_formatter = lambda v: f"{v:.0f}%"
     for macro, share in shares.items():
         chart.add(macro, share)

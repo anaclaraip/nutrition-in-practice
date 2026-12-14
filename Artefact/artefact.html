@@ -8,305 +8,393 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css">
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-chubby/css/uicons-solid-chubby.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="header">
-  <h1>Health Goals Through Nutrition</h1>
-  <p>A tool to help you achieve your <b>health goals</b> and <b>learn</b> more about nutrition.</p>
+  <div class="header-inner">
+    <p class="eyebrow">Nutrition, explained with data</p>
+    <h1>Health Goals Through Nutrition</h1>
+    <p class="tagline">A tool to help you achieve your <b>health goals</b> and <b>learn</b> more about nutrition.</p>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="myProfile.html">Create my profile</a>
+      <a class="btn btn-ghost" href="#calculator">Calculate my calories</a>
+    </div>
+  </div>
 </header>
 
-<nav class="navbar">
-  <a href="artefact.html" class="active"><i class="fi fi-bs-home"></i> Home</a>
-  <a href="myProfile.html">My Profile</a>
-  <a href="#learn-section">Learn</a>
-  <a href="#calculator">Calorie Calculator</a>
-  <a href="explore.html" class="right">Explore the Data</a>
+<nav class="navbar" aria-label="Main">
+  <a class="brand" href="artefact.html"><img src="favicon.png" alt="" width="26" height="26"> Home</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="artefact.html" class="active" aria-current="page">Home</a>
+    <a href="myProfile.html">My Profile</a>
+    <a href="#learn-section" data-spy>Learn</a>
+    <a href="#calculator" data-spy>Calorie Calculator</a>
+    <a href="explore.html" class="nav-cta">Explore the Data</a>
+  </div>
 </nav>
 
 <div class="row">
   <!-- ===================== FAVOURITES (user data) ===================== -->
-  <aside class="side">
-    <h2><i class="fi fi-sc-heart"></i> Favourites <i class="fi fi-sc-heart"></i></h2>
+  <aside class="side" aria-label="Favourites">
+    <h2 class="side-title"><span aria-hidden="true">♥</span> Favourites <span aria-hidden="true">♥</span></h2>
 
     <form id="lookup-form" class="login-container">
       <label for="lookup-username" class="visually-hidden">Username</label>
-      <input type="text" id="lookup-username" placeholder="Username" required
+      <input type="text" id="lookup-username" placeholder="Your username" required
              pattern="[A-Za-z0-9]{3,20}" title="3-20 letters or numbers">
       <button type="submit">Enter</button>
     </form>
     <p class="storage-note" id="storage-note"></p>
 
-    <h5>My <b>Top 10</b> Favourite Foods</h5>
-    <div id="my-favourites">
+    <h3 class="side-label">My <b>Top 10</b> Favourite Foods</h3>
+    <div id="my-favourites" class="side-card">
       <p>Type the username you chose in <a href="myProfile.html">My Profile</a> to see your favourite foods,
          what they are made of and some tips for your goal.</p>
     </div>
 
-    <h5>The <b>Users'</b> Favourites</h5>
-    <p id="all-users-caption">Top 10 foods most chosen by all users:</p>
-    <div class="chart-box" id="all-chart-box"><canvas id="all-chart" aria-label="Most chosen foods by all users"></canvas></div>
-    <ol id="all-list" class="fallback-list"></ol>
-    <h3>This ranking changes every time a user saves their favourites.</h3>
-    <p>Is one of your favourite foods here?</p>
+    <h3 class="side-label">The <b>Users'</b> Favourites</h3>
+    <div class="side-card">
+      <p id="all-users-caption">Top 10 foods most chosen by all users:</p>
+      <div class="chart-box" id="all-chart-box"><canvas id="all-chart" aria-label="Most chosen foods by all users"></canvas></div>
+      <ol id="all-list" class="fallback-list"></ol>
+    </div>
+    <p class="side-note">This ranking changes every time a user saves their favourites.
+       <b>Is one of your favourite foods here?</b></p>
   </aside>
 
   <!-- ===================== MAIN CONTENT ===================== -->
-  <main class="main">
-    <h2>How the website works</h2>
-    <ul class="text-block">
-      <li>Click <b>Home</b> on the navigation bar to come back to the top at any time.</li>
-      <li>In <b>My Profile</b>, choose a username, your daily calorie goal, your health goal and up to
-          10 favourite foods from a list of over 300 foods.</li>
-      <li>Type your username in the <b>Favourites</b> box to see a chart of your favourite foods,
-          tips based on your goal, and the foods that are most popular with all users.</li>
-      <li>Don't know your daily calories yet? Use the <a href="#calculator">Calorie Calculator</a> below,
-          and read the <b>Learn</b> section to find out how nutrition can help you reach your goals ;)</li>
-      <li><b>Explore the Data</b> lets you search all the foods, build your own charts, compare foods
-          and see how the dataset was cleaned.</li>
-    </ul>
+  <main class="main" id="main-content">
 
-    <section id="learn-section">
-      <h3>Nutrition and Health Goals</h3>
-      <blockquote>“A healthy diet helps to protect against malnutrition in all its forms, as well as
-        noncommunicable diseases, including diabetes, heart disease, stroke and cancer.”
-        <cite>World Health Organization, 29/04/2020</cite></blockquote>
-      <p class="text-block">My goal for this website is to help an average person learn the basics of nutrition
-        with an interactive system that will hopefully help you make better food choices and review
-        your own eating habits. All values on this site are <b>per 100 g</b> of food, so foods can be compared fairly.</p>
-
-      <h3 id="calculator">BMI and Daily Calories</h3>
-      <ul class="text-block">
-        <li><b>Body Mass Index (BMI)</b> compares your weight to your height (kg / m²). It is a quick estimate of
-            whether you are underweight, a healthy weight, overweight or obese, but it doesn't measure body fat
-            directly (very muscular people can have a "high" BMI).</li>
-        <li>BMI does <b>not</b> tell you how many calories to eat. For that we estimate your
-            <b>Basal Metabolic Rate</b> (the energy your body uses at rest) with the Mifflin-St Jeor equation,
-            multiply it by your activity level, and adjust it for your goal.</li>
-        <li>These formulas are made for <b>adults (18+)</b>. If you are younger, or have a medical condition,
-            talk to a GP or dietitian instead.</li>
-      </ul>
-
-      <form id="calc-form" class="calc">
-        <div class="calc-grid">
-          <label>Sex
-            <select id="calc-sex" required>
-              <option value="female">Female</option>
-              <option value="male">Male</option>
-            </select>
-          </label>
-          <label>Age
-            <input type="number" id="calc-age" min="18" max="100" required placeholder="years">
-          </label>
-          <label>Height
-            <input type="number" id="calc-height" min="120" max="230" required placeholder="cm">
-          </label>
-          <label>Weight
-            <input type="number" id="calc-weight" min="30" max="300" step="0.1" required placeholder="kg">
-          </label>
-          <label>Activity level
-            <select id="calc-activity">
-              <option value="1.2">Little or no exercise</option>
-              <option value="1.375">Light exercise 1-3 days/week</option>
-              <option value="1.55" selected>Moderate exercise 3-5 days/week</option>
-              <option value="1.725">Hard exercise 6-7 days/week</option>
-              <option value="1.9">Very hard exercise or physical job</option>
-            </select>
-          </label>
-          <label>Goal
-            <select id="calc-goal">
-              <option value="lose">Lose weight</option>
-              <option value="maintain" selected>Maintain weight</option>
-              <option value="gain">Gain weight / muscle</option>
-            </select>
-          </label>
-        </div>
-        <button type="submit">Calculate</button>
-        <div id="calc-result" class="calc-result" aria-live="polite"></div>
-      </form>
-
-      <h3>What are Calories?</h3>
-      <ul class="text-block">
-        <li>Calories are the units of energy in foods and drinks.</li>
-        <li>Everyone should pay attention to energy in vs. energy out, but calories matter most if you want to
-            lose or gain weight, because your results depend directly on them.</li>
-        <li><b>To lose weight</b>, you need to burn more calories than you eat. The first chart shows the
-            lowest-calorie foods in the dataset: diet soft drinks, club soda, coffee, tea, parsley, mushrooms,
-            bouillon, cantaloupe, cucumbers and celery.</li>
-        <li><b>To gain weight</b>, you need to eat more calories than you burn. The second chart shows the
-            highest-calorie foods: fats and oils like lard, olive and corn oil, mayonnaise, margarine and butter.
-            Small amounts add a lot of energy, so use them wisely.</li>
-      </ul>
-      <div class="chart-pair">
-        <object class="chart" type="image/svg+xml" data="charts/low_kcals.svg" aria-label="Bar chart of the 10 lowest-calorie foods per 100 g"></object>
-        <object class="chart" type="image/svg+xml" data="charts/top_kcals.svg" aria-label="Bar chart of the 10 highest-calorie foods per 100 g"></object>
-      </div>
-
-      <h3>What are the Food Groups?</h3>
-      <p class="text-block">The variety of foods we eat is also a critical part of our diet. Pick a food group to
-        see <b>where its calories come from</b>: protein, carbohydrates or fat.</p>
-
-      <div class="tabs" id="food-group-tabs" role="tablist">
-        <button class="tablink" data-tab="FoodCategories" data-color="#8fbc8f">Overview</button>
-        <button class="tablink" data-tab="Meats" data-color="#cd754c">Meats</button>
-        <button class="tablink" data-tab="Grains" data-color="#edc478">Grains</button>
-        <button class="tablink" data-tab="Seeds" data-color="#e4c49b">Seeds</button>
-        <button class="tablink" data-tab="Jams" data-color="#ffc966">Jams</button>
-        <button class="tablink" data-tab="FatsOils" data-color="#ffff99">Fats</button>
-        <button class="tablink" data-tab="Soups" data-color="#98fb98">Soups</button>
-        <button class="tablink" data-tab="Drinks" data-color="#cfb0cf">Drinks</button>
-        <button class="tablink" data-tab="Dairy" data-color="#91a8ee">Dairy</button>
-        <button class="tablink" data-tab="Sweets" data-color="#ff99ff">Sweets</button>
-        <button class="tablink" data-tab="Seafood" data-color="#9fc4c6">Seafood</button>
-        <button class="tablink" data-tab="Fruits" data-color="#ff8095">Fruits</button>
-        <button class="tablink" data-tab="Vegetables" data-color="#8cff1a">Veggies</button>
-      </div>
-
-      <div id="FoodCategories" class="tabcontent">
-        <h4>Food Groups</h4>
-        <p>The pie charts show the % of calories that comes from each macronutrient, using the average of every
-          food in that group. Click the image to visit the HSE Healthy Eating Guidelines:</p>
-        <a href="https://www.hse.ie/eng/about/who/healthwellbeing/our-priority-programmes/heal/healthy-eating-guidelines/"
-           target="_blank" rel="noopener">
-          <img class="pyramid" src="https://www.safefood.net/getmedia/795892bf-6be3-4e7d-8de3-6e36eb10174f/food-pyramid1.jpg?w=1191&h=596&ext=.jpg&width=1360&resizemode=force"
-               alt="The Irish food pyramid"></a>
-      </div>
-
-      <div id="Meats" class="tabcontent">
-        <h4>Meat and Poultry</h4>
-        <p>About two thirds of the calories in meat come from <b>fat (67%)</b> and one third from <b>protein (31%)</b>.
-          Lean cuts, like lean ground beef, round steak or chicken, move that balance towards protein.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_meat_poultry.svg" aria-label="Pie chart: Meat and Poultry, 31% protein, 2% carbs, 67% fat"></object>
-      </div>
-
-      <div id="Grains" class="tabcontent">
-        <h4>Grains, Breads, Cereals and Fast Food</h4>
-        <p>Most of the energy in this group comes from <b>carbohydrates (71%)</b>, with 16% from fat and 13% from protein.
-          Whole grains like oatmeal, wheat germ and whole-wheat bread also give you fibre.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_breads_cereals_fastfood_grains.svg" aria-label="Pie chart: Grains, 13% protein, 71% carbs, 16% fat"></object>
-      </div>
-
-      <div id="Seeds" class="tabcontent">
-        <h4>Seeds and Nuts</h4>
-        <p>Around <b>three quarters (76%)</b> of the calories in seeds and nuts come from fat, mostly the healthier
-          unsaturated kind, and about 11% from protein. They are nutritious but very calorie-dense.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_seeds_and_nuts.svg" aria-label="Pie chart: Seeds and Nuts, 11% protein, 13% carbs, 76% fat"></object>
-      </div>
-
-      <div id="Jams" class="tabcontent">
-        <h4>Jams, Jellies and Sugars</h4>
-        <p>This group is made of <b>only carbohydrates</b>, almost all of it sugar.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_jams_jellies.svg" aria-label="Pie chart: Jams and Jellies, 100% carbs"></object>
-      </div>
-
-      <div id="FatsOils" class="tabcontent">
-        <h4>Fats, Oils and Shortenings</h4>
-        <p>As expected, <b>98%</b> of the calories in this group come from fat.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_fats_oils_shortenings.svg" aria-label="Pie chart: Fats and Oils, 98% fat"></object>
-      </div>
-
-      <div id="Soups" class="tabcontent">
-        <h4>Soups</h4>
-        <p>Soups are one of the more balanced groups: about <b>half carbohydrates (50%)</b>, 31% fat and 19% protein.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_soups.svg" aria-label="Pie chart: Soups, 19% protein, 50% carbs, 31% fat"></object>
-      </div>
-
-      <div id="Drinks" class="tabcontent">
-        <h4>Drinks, Alcohol and Beverages</h4>
-        <p>All the calories counted here come from <b>carbohydrates</b> (sugar). The dataset doesn't list alcohol
-          (7 kcal per gram), so the real calories in beer, wine and gin are higher than their carbs show.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_drinks_alcohol_beverages.svg" aria-label="Pie chart: Drinks, 100% carbs"></object>
-      </div>
-
-      <div id="Dairy" class="tabcontent">
-        <h4>Dairy and Eggs</h4>
-        <p>Over half of the calories in dairy come from <b>fat (57%)</b>, with 23% from protein and 19% from carbs.
-          Skim milk and uncreamed cottage cheese are the high-protein, low-fat choices.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_dairy_products.svg" aria-label="Pie chart: Dairy, 23% protein, 19% carbs, 57% fat"></object>
-      </div>
-
-      <div id="Sweets" class="tabcontent">
-        <h4>Desserts and Sweets</h4>
-        <p>Desserts and sweets are high in <b>carbohydrates (73%)</b> and fat (23%), and very low in protein (only 4%).</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_desserts_sweets.svg" aria-label="Pie chart: Desserts, 4% protein, 73% carbs, 23% fat"></object>
-      </div>
-
-      <div id="Seafood" class="tabcontent">
-        <h4>Fish and Seafood</h4>
-        <p>Fish and seafood are the <b>highest-protein group (58%)</b>, and the rest comes mostly from healthy fats (39%).</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_fish_seafood.svg" aria-label="Pie chart: Fish and Seafood, 58% protein, 3% carbs, 39% fat"></object>
-      </div>
-
-      <div id="Fruits" class="tabcontent">
-        <h4>Fruits</h4>
-        <p>Fruits get <b>90%</b> of their calories from carbohydrates (natural sugars). Avocado and olives are the
-          exceptions, as they are high in fat.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_fruits.svg" aria-label="Pie chart: Fruits, 3% protein, 90% carbs, 7% fat"></object>
-      </div>
-
-      <div id="Vegetables" class="tabcontent">
-        <h4>Vegetables</h4>
-        <p>Vegetables get about <b>two thirds (65%)</b> of their calories from carbohydrates and 16% from protein. The 19%
-          from fat comes mostly from fried and buttered potato dishes, not the vegetables themselves.</p>
-        <object class="chart" type="image/svg+xml" data="charts/pie_vegetables.svg" aria-label="Pie chart: Vegetables, 16% protein, 65% carbs, 19% fat"></object>
-      </div>
-
-      <h3>What are Macronutrients?</h3>
-      <p class="text-block">Macronutrients, or “macros”, are nutrients your body needs in large amounts to work properly.
-        Carbs, protein and fat are the three main macros. Each gram gives you:</p>
-      <ul class="macro-list">
-        <li class="macro-protein"><b>Protein:</b> 4 calories per gram</li>
-        <li class="macro-carbs"><b>Carbs:</b> 4 calories per gram</li>
-        <li class="macro-fat"><b>Fat:</b> 9 calories per gram</li>
-      </ul>
-
-      <button class="accordion accordion-protein" aria-expanded="false">Proteins</button>
-      <div class="panel">
-        <object class="chart" type="image/svg+xml" data="charts/top_protein.svg" aria-label="Bar chart of the 10 highest-protein foods"></object>
-        <div class="tip tip-protein">For a diet <b>higher in protein</b>, the charts point to lean options like tuna,
-          flounder, lean ground beef, round steak and skim milk. Pair them with fibre-rich foods to keep your gut
-          working as it should.</div>
-      </div>
-
-      <button class="accordion accordion-carbs" aria-expanded="false">Carbohydrates</button>
-      <div class="panel">
-        <object class="chart" type="image/svg+xml" data="charts/top_carbs.svg" aria-label="Bar chart of the 10 highest-carbohydrate foods"></object>
-        <div class="tip tip-carbs">For a diet <b>lower in carbohydrates</b>, cut down on the foods at the top of this chart:
-          hard candies, sugar, sweetened cereals and fudge. These are mostly sugar. Carbs from fruit, vegetables
-          and whole grains come with fibre and vitamins, so keep those.</div>
-      </div>
-
-      <button class="accordion accordion-fat" aria-expanded="false">Fats</button>
-      <div class="panel">
-        <object class="chart" type="image/svg+xml" data="charts/top_fats.svg" aria-label="Bar chart of the 10 highest-fat foods"></object>
-        <object class="chart" type="image/svg+xml" data="charts/top_satfat.svg" aria-label="Bar chart of the 10 foods highest in saturated fat"></object>
-        <div class="tip tip-fat">Not all fats are the same. Compare the two charts: oils like olive, corn and safflower are
-          high in fat but low in <b>saturated</b> fat, while lard, hydrogenated cooking fat and butter are high in both.
-          If you have heart disease or high cholesterol, cut down on saturated fat first. You still need some fat to stay healthy :)</div>
-      </div>
-
-      <button class="accordion accordion-fiber" aria-expanded="false">Fibre</button>
-      <div class="panel">
-        <object class="chart" type="image/svg+xml" data="charts/top_fiber.svg" aria-label="Bar chart of the 10 highest-fibre foods"></object>
-        <div class="tip tip-fiber">Fibre is a type of carbohydrate your body can't digest. It keeps you full for longer and helps
-          digestion. Seeds, berries like raspberries and blackberries, dried figs and wheat germ are the
-          best sources in this dataset.</div>
-      </div>
+    <section class="section card reveal">
+      <p class="eyebrow">Start here</p>
+      <h2>How the website works</h2>
+      <ol class="steps">
+        <li><span class="step-icon" aria-hidden="true">👤</span>
+          <div>In <a href="myProfile.html"><b>My Profile</b></a>, choose a username, your daily calorie goal, your health goal and up to
+          10 favourite foods from a list of over 300 foods.</div></li>
+        <li><span class="step-icon" aria-hidden="true">♥</span>
+          <div>Type your username in the <b>Favourites</b> box to see a chart of your favourite foods,
+          tips based on your goal, and the foods that are most popular with all users.</div></li>
+        <li><span class="step-icon" aria-hidden="true">🔥</span>
+          <div>Don't know your daily calories yet? Use the <a href="#calculator">Calorie Calculator</a> below,
+          and read the <b>Learn</b> section to find out how nutrition can help you reach your goals ;)</div></li>
+        <li><span class="step-icon" aria-hidden="true">📊</span>
+          <div><a href="explore.html"><b>Explore the Data</b></a> lets you search all the foods, build your own charts, compare foods
+          and see how the dataset was cleaned.</div></li>
+      </ol>
     </section>
+
+    <div id="learn-section" class="learn">
+      <section class="section card reveal">
+        <p class="eyebrow">Learn</p>
+        <h2>Nutrition and Health Goals</h2>
+        <blockquote>“A healthy diet helps to protect against malnutrition in all its forms, as well as
+          noncommunicable diseases, including diabetes, heart disease, stroke and cancer.”
+          <cite>World Health Organization, 29/04/2020</cite></blockquote>
+        <p class="prose">My goal for this website is to help an average person learn the basics of nutrition
+          with an interactive system that will hopefully help you make better food choices and review
+          your own eating habits. All values on this site are <b>per 100 g</b> of food, so foods can be compared fairly.</p>
+      </section>
+
+      <section class="section card reveal" id="calculator">
+        <p class="eyebrow">Calculator</p>
+        <h2>BMI and Daily Calories</h2>
+        <ul class="prose">
+          <li><b>Body Mass Index (BMI)</b> compares your weight to your height (kg / m²). It is a quick estimate of
+              whether you are underweight, a healthy weight, overweight or obese, but it doesn't measure body fat
+              directly (very muscular people can have a "high" BMI).</li>
+          <li>BMI does <b>not</b> tell you how many calories to eat. For that we estimate your
+              <b>Basal Metabolic Rate</b> (the energy your body uses at rest) with the Mifflin-St Jeor equation,
+              multiply it by your activity level, and adjust it for your goal.</li>
+          <li>These formulas are made for <b>adults (18+)</b>. If you are younger, or have a medical condition,
+              talk to a GP or dietitian instead.</li>
+        </ul>
+
+        <form id="calc-form" class="calc">
+          <div class="calc-grid">
+            <label>Sex
+              <select id="calc-sex" required>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </label>
+            <label>Age
+              <span class="input-unit"><input type="number" id="calc-age" min="18" max="100" required placeholder="e.g. 25"><span>years</span></span>
+            </label>
+            <label>Height
+              <span class="input-unit"><input type="number" id="calc-height" min="120" max="230" required placeholder="e.g. 168"><span>cm</span></span>
+            </label>
+            <label>Weight
+              <span class="input-unit"><input type="number" id="calc-weight" min="30" max="300" step="0.1" required placeholder="e.g. 62"><span>kg</span></span>
+            </label>
+            <label>Activity level
+              <select id="calc-activity">
+                <option value="1.2">Little or no exercise</option>
+                <option value="1.375">Light exercise 1-3 days/week</option>
+                <option value="1.55" selected>Moderate exercise 3-5 days/week</option>
+                <option value="1.725">Hard exercise 6-7 days/week</option>
+                <option value="1.9">Very hard exercise or physical job</option>
+              </select>
+            </label>
+            <label>Goal
+              <select id="calc-goal">
+                <option value="lose">Lose weight</option>
+                <option value="maintain" selected>Maintain weight</option>
+                <option value="gain">Gain weight / muscle</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <div id="calc-result" class="calc-result" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="section card reveal">
+        <p class="eyebrow">Energy</p>
+        <h2>What are Calories?</h2>
+        <ul class="prose">
+          <li>Calories are the units of energy in foods and drinks.</li>
+          <li>Everyone should pay attention to energy in vs. energy out, but calories matter most if you want to
+              lose or gain weight, because your results depend directly on them.</li>
+          <li><b>To lose weight</b>, you need to burn more calories than you eat. The first chart shows the
+              lowest-calorie foods in the dataset: diet soft drinks, club soda, coffee, tea, parsley, mushrooms,
+              bouillon, cantaloupe, cucumbers and celery.</li>
+          <li><b>To gain weight</b>, you need to eat more calories than you burn. The second chart shows the
+              highest-calorie foods: fats and oils like lard, olive and corn oil, mayonnaise, margarine and butter.
+              Small amounts add a lot of energy, so use them wisely.</li>
+        </ul>
+        <div class="chart-pair">
+          <figure>
+            <object class="chart" type="image/svg+xml" data="charts/low_kcals.svg" aria-label="Bar chart of the 10 lowest-calorie foods per 100 g"></object>
+            <figcaption>Lowest-calorie foods</figcaption>
+          </figure>
+          <figure>
+            <object class="chart" type="image/svg+xml" data="charts/top_kcals.svg" aria-label="Bar chart of the 10 highest-calorie foods per 100 g"></object>
+            <figcaption>Highest-calorie foods</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section card reveal">
+        <p class="eyebrow">Food groups</p>
+        <h2>What are the Food Groups?</h2>
+        <p class="prose">The variety of foods we eat is also a critical part of our diet. Pick a food group to
+          see <b>where its calories come from</b>: protein, carbohydrates or fat.</p>
+
+        <div class="tabs" id="food-group-tabs" role="tablist" aria-label="Food groups">
+          <button class="tablink" data-tab="FoodCategories" data-color="#8fbc8f"><span aria-hidden="true">🍽️</span> Overview</button>
+          <button class="tablink" data-tab="Meats" data-color="#cd754c"><span aria-hidden="true">🍗</span> Meats</button>
+          <button class="tablink" data-tab="Grains" data-color="#edc478"><span aria-hidden="true">🍞</span> Grains</button>
+          <button class="tablink" data-tab="Seeds" data-color="#e4c49b"><span aria-hidden="true">🥜</span> Seeds</button>
+          <button class="tablink" data-tab="Jams" data-color="#ffc966"><span aria-hidden="true">🍯</span> Jams</button>
+          <button class="tablink" data-tab="FatsOils" data-color="#ffff99"><span aria-hidden="true">🧈</span> Fats</button>
+          <button class="tablink" data-tab="Soups" data-color="#98fb98"><span aria-hidden="true">🍲</span> Soups</button>
+          <button class="tablink" data-tab="Drinks" data-color="#cfb0cf"><span aria-hidden="true">🥤</span> Drinks</button>
+          <button class="tablink" data-tab="Dairy" data-color="#91a8ee"><span aria-hidden="true">🧀</span> Dairy</button>
+          <button class="tablink" data-tab="Sweets" data-color="#ff99ff"><span aria-hidden="true">🍰</span> Sweets</button>
+          <button class="tablink" data-tab="Seafood" data-color="#9fc4c6"><span aria-hidden="true">🐟</span> Seafood</button>
+          <button class="tablink" data-tab="Fruits" data-color="#ff8095"><span aria-hidden="true">🍓</span> Fruits</button>
+          <button class="tablink" data-tab="Vegetables" data-color="#8cff1a"><span aria-hidden="true">🥦</span> Veggies</button>
+        </div>
+
+        <div id="FoodCategories" class="tabcontent tab-overview" role="tabpanel">
+          <div class="tab-text">
+            <h3>Food Groups</h3>
+            <p>The pie charts show the % of calories that comes from each macronutrient, using the average of every
+              food in that group. Click the image to visit the HSE Healthy Eating Guidelines:</p>
+          </div>
+          <a href="https://www.hse.ie/eng/about/who/healthwellbeing/our-priority-programmes/heal/healthy-eating-guidelines/"
+             target="_blank" rel="noopener">
+            <img class="pyramid" src="https://www.safefood.net/getmedia/795892bf-6be3-4e7d-8de3-6e36eb10174f/food-pyramid1.jpg?w=1191&h=596&ext=.jpg&width=1360&resizemode=force"
+                 alt="The Irish food pyramid"></a>
+        </div>
+
+        <div id="Meats" class="tabcontent" role="tabpanel" data-category="Meat, Poultry">
+          <div class="tab-text">
+            <h3>Meat and Poultry</h3>
+            <p>About two thirds of the calories in meat come from <b>fat (67%)</b> and one third from <b>protein (31%)</b>.
+              Lean cuts, like lean ground beef, round steak or chicken, move that balance towards protein.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_meat_poultry.svg" aria-label="Pie chart: Meat and Poultry, 31% protein, 2% carbs, 67% fat"></object>
+        </div>
+
+        <div id="Grains" class="tabcontent" role="tabpanel" data-category="Breads, cereals, fastfood,grains">
+          <div class="tab-text">
+            <h3>Grains, Breads, Cereals and Fast Food</h3>
+            <p>Most of the energy in this group comes from <b>carbohydrates (71%)</b>, with 16% from fat and 13% from protein.
+              Whole grains like oatmeal, wheat germ and whole-wheat bread also give you fibre.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_breads_cereals_fastfood_grains.svg" aria-label="Pie chart: Grains, 13% protein, 71% carbs, 16% fat"></object>
+        </div>
+
+        <div id="Seeds" class="tabcontent" role="tabpanel" data-category="Seeds and Nuts">
+          <div class="tab-text">
+            <h3>Seeds and Nuts</h3>
+            <p>Around <b>three quarters (76%)</b> of the calories in seeds and nuts come from fat, mostly the healthier
+              unsaturated kind, and about 11% from protein. They are nutritious but very calorie-dense.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_seeds_and_nuts.svg" aria-label="Pie chart: Seeds and Nuts, 11% protein, 13% carbs, 76% fat"></object>
+        </div>
+
+        <div id="Jams" class="tabcontent" role="tabpanel" data-category="Jams, Jellies">
+          <div class="tab-text">
+            <h3>Jams, Jellies and Sugars</h3>
+            <p>This group is made of <b>only carbohydrates</b>, almost all of it sugar.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_jams_jellies.svg" aria-label="Pie chart: Jams and Jellies, 100% carbs"></object>
+        </div>
+
+        <div id="FatsOils" class="tabcontent" role="tabpanel" data-category="Fats, Oils, Shortenings">
+          <div class="tab-text">
+            <h3>Fats, Oils and Shortenings</h3>
+            <p>As expected, <b>98%</b> of the calories in this group come from fat.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_fats_oils_shortenings.svg" aria-label="Pie chart: Fats and Oils, 98% fat"></object>
+        </div>
+
+        <div id="Soups" class="tabcontent" role="tabpanel" data-category="Soups">
+          <div class="tab-text">
+            <h3>Soups</h3>
+            <p>Soups are one of the more balanced groups: about <b>half carbohydrates (50%)</b>, 31% fat and 19% protein.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_soups.svg" aria-label="Pie chart: Soups, 19% protein, 50% carbs, 31% fat"></object>
+        </div>
+
+        <div id="Drinks" class="tabcontent" role="tabpanel" data-category="Drinks,Alcohol, Beverages">
+          <div class="tab-text">
+            <h3>Drinks, Alcohol and Beverages</h3>
+            <p>All the calories counted here come from <b>carbohydrates</b> (sugar). The dataset doesn't list alcohol
+              (7 kcal per gram), so the real calories in beer, wine and gin are higher than their carbs show.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_drinks_alcohol_beverages.svg" aria-label="Pie chart: Drinks, 100% carbs"></object>
+        </div>
+
+        <div id="Dairy" class="tabcontent" role="tabpanel" data-category="Dairy products">
+          <div class="tab-text">
+            <h3>Dairy and Eggs</h3>
+            <p>Over half of the calories in dairy come from <b>fat (57%)</b>, with 23% from protein and 19% from carbs.
+              Skim milk and uncreamed cottage cheese are the high-protein, low-fat choices.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_dairy_products.svg" aria-label="Pie chart: Dairy, 23% protein, 19% carbs, 57% fat"></object>
+        </div>
+
+        <div id="Sweets" class="tabcontent" role="tabpanel" data-category="Desserts, sweets">
+          <div class="tab-text">
+            <h3>Desserts and Sweets</h3>
+            <p>Desserts and sweets are high in <b>carbohydrates (73%)</b> and fat (23%), and very low in protein (only 4%).</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_desserts_sweets.svg" aria-label="Pie chart: Desserts, 4% protein, 73% carbs, 23% fat"></object>
+        </div>
+
+        <div id="Seafood" class="tabcontent" role="tabpanel" data-category="Fish, Seafood">
+          <div class="tab-text">
+            <h3>Fish and Seafood</h3>
+            <p>Fish and seafood are the <b>highest-protein group (58%)</b>, and the rest comes mostly from healthy fats (39%).</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_fish_seafood.svg" aria-label="Pie chart: Fish and Seafood, 58% protein, 3% carbs, 39% fat"></object>
+        </div>
+
+        <div id="Fruits" class="tabcontent" role="tabpanel" data-category="Fruits">
+          <div class="tab-text">
+            <h3>Fruits</h3>
+            <p>Fruits get <b>90%</b> of their calories from carbohydrates (natural sugars). Avocado and olives are the
+              exceptions, as they are high in fat.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_fruits.svg" aria-label="Pie chart: Fruits, 3% protein, 90% carbs, 7% fat"></object>
+        </div>
+
+        <div id="Vegetables" class="tabcontent" role="tabpanel" data-category="Vegetables">
+          <div class="tab-text">
+            <h3>Vegetables</h3>
+            <p>Vegetables get about <b>two thirds (65%)</b> of their calories from carbohydrates and 16% from protein. The 19%
+              from fat comes mostly from fried and buttered potato dishes, not the vegetables themselves.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_vegetables.svg" aria-label="Pie chart: Vegetables, 16% protein, 65% carbs, 19% fat"></object>
+        </div>
+      </section>
+
+      <section class="section card reveal">
+        <p class="eyebrow">Macros</p>
+        <h2>What are Macronutrients?</h2>
+        <p class="prose">Macronutrients, or “macros”, are nutrients your body needs in large amounts to work properly.
+          Carbs, protein and fat are the three main macros. Each gram gives you:</p>
+        <ul class="macro-list">
+          <li class="macro-protein"><span class="macro-num">4</span><span><b>Protein</b> calories per gram</span></li>
+          <li class="macro-carbs"><span class="macro-num">4</span><span><b>Carbs</b> calories per gram</span></li>
+          <li class="macro-fat"><span class="macro-num">9</span><span><b>Fat</b> calories per gram</span></li>
+        </ul>
+
+        <div class="macro-cards">
+          <button class="accordion accordion-protein" aria-expanded="false">
+            <span class="acc-icon" aria-hidden="true">🍗</span><span class="acc-title">Proteins</span>
+            <span class="acc-sub">Which foods are richest in protein?</span></button>
+          <div class="panel">
+            <div class="panel-inner">
+              <object class="chart" type="image/svg+xml" data="charts/top_protein.svg" aria-label="Bar chart of the 10 highest-protein foods"></object>
+              <div class="tip tip-protein">For a diet <b>higher in protein</b>, the charts point to lean options like tuna,
+                flounder, lean ground beef, round steak and skim milk. Pair them with fibre-rich foods to keep your gut
+                working as it should.</div>
+            </div>
+          </div>
+
+          <button class="accordion accordion-carbs" aria-expanded="false">
+            <span class="acc-icon" aria-hidden="true">🍞</span><span class="acc-title">Carbohydrates</span>
+            <span class="acc-sub">Where most of the sugar hides</span></button>
+          <div class="panel">
+            <div class="panel-inner">
+              <object class="chart" type="image/svg+xml" data="charts/top_carbs.svg" aria-label="Bar chart of the 10 highest-carbohydrate foods"></object>
+              <div class="tip tip-carbs">For a diet <b>lower in carbohydrates</b>, cut down on the foods at the top of this chart:
+                hard candies, sugar, sweetened cereals and fudge. These are mostly sugar. Carbs from fruit, vegetables
+                and whole grains come with fibre and vitamins, so keep those.</div>
+            </div>
+          </div>
+
+          <button class="accordion accordion-fat" aria-expanded="false">
+            <span class="acc-icon" aria-hidden="true">🥑</span><span class="acc-title">Fats</span>
+            <span class="acc-sub">Healthier and less healthy fats</span></button>
+          <div class="panel">
+            <div class="panel-inner">
+              <object class="chart" type="image/svg+xml" data="charts/top_fats.svg" aria-label="Bar chart of the 10 highest-fat foods"></object>
+              <object class="chart" type="image/svg+xml" data="charts/top_satfat.svg" aria-label="Bar chart of the 10 foods highest in saturated fat"></object>
+              <div class="tip tip-fat">Not all fats are the same. Compare the two charts: oils like olive, corn and safflower are
+                high in fat but low in <b>saturated</b> fat, while lard, hydrogenated cooking fat and butter are high in both.
+                If you have heart disease or high cholesterol, cut down on saturated fat first. You still need some fat to stay healthy :)</div>
+            </div>
+          </div>
+
+          <button class="accordion accordion-fiber" aria-expanded="false">
+            <span class="acc-icon" aria-hidden="true">🌾</span><span class="acc-title">Fibre</span>
+            <span class="acc-sub">The carb that keeps you full</span></button>
+          <div class="panel">
+            <div class="panel-inner">
+              <object class="chart" type="image/svg+xml" data="charts/top_fiber.svg" aria-label="Bar chart of the 10 highest-fibre foods"></object>
+              <div class="tip tip-fiber">Fibre is a type of carbohydrate your body can't digest. It keeps you full for longer and helps
+                digestion. Seeds, berries like raspberries and blackberries, dried figs and wheat germ are the
+                best sources in this dataset.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </div>
 
 <footer class="footer">
   <h2>Thank you for your visit!</h2>
   <p>Data: “Food Nutrition Analysis + EDA” dataset by Niharika Pandit on Kaggle, cleaned with Python (pandas) and charted with pygal.</p>
+  <p><a href="#" class="to-top">Back to top ↑</a></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="js/data.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/nutrition.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

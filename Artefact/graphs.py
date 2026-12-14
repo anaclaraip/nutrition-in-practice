@@ -10,13 +10,7 @@ the bars are horizontal so the long food names stay readable.
 import os
 import pandas as pd
 import pygal
-from pygal.style import Style
-
-# pygal looks for its "style.css" in the current folder first. This folder has
-# the website's style.css, so pygal must be given the full path to its own CSS,
-# otherwise the charts lose their colours.
-PYGAL_CSS = ["file://" + os.path.join(os.path.dirname(pygal.__file__), "css", name)
-             for name in ("style.css", "graph.css")]
+from chartStyle import PYGAL_CSS, make_style  # shared fonts and colours
 
 df = pd.read_csv("nutrients_cleaned.csv")
 os.makedirs("charts", exist_ok=True)
@@ -35,11 +29,9 @@ CHARTS = [
 
 def create_bar_chart(title, rows, column, colour):
     """Build one horizontal bar chart from a DataFrame of 10 rows."""
-    style = Style(colors=(colour,), background="white", plot_background="white",
-                  font_family="Candara, Helvetica, sans-serif",
-                  title_font_size=18, label_font_size=13, value_font_size=12)
-    chart = pygal.HorizontalBar(style=style, css=PYGAL_CSS, show_legend=False,
-                                print_values=True, height=420)
+    chart = pygal.HorizontalBar(style=make_style([colour]), css=PYGAL_CSS, show_legend=False,
+                                print_values=True, height=420, truncate_label=-1,
+                                margin=14, spacing=12, show_y_guides=False)
     chart.title = title
     # Reversed so the biggest value is at the top of the chart.
     rows = rows.iloc[::-1]

@@ -11,7 +11,12 @@ while you scroll:
 
 The navigation bar has these links: **Home**, **My Profile**, **Learn** (jumps to the Learn
 section of the home page), **Calorie Calculator** (jumps to the calculator) and **Explore the
-Data** (on the right). The current page is highlighted.
+Data** (on the right). The current page is highlighted. On the home page, the link for the
+section you are reading (Learn or Calorie Calculator) is highlighted as you scroll, and clicking
+a link scrolls there smoothly. On phones the links are folded into a **Menu** button.
+
+Each page starts with a header showing the page title over the food photo. The home page header
+also has two buttons: **Create my profile** and **Calculate my calories**.
 
 All nutrition values on the site are **per 100 g of food**. The dataset has **309 foods** in
 **12 food groups**: Dairy, Fats & Oils, Meat & Poultry, Fish & Seafood, Vegetables, Fruits,
@@ -22,6 +27,9 @@ Grains & Breads, Soups, Desserts & Sweets, Jams & Sugars, Seeds & Nuts and Drink
 ## 1. Home page
 
 ### 1.1 Favourites box (left side)
+
+On a computer the box stays on screen while you scroll the rest of the page (it scrolls by
+itself if it is taller than the screen). On phones and narrow windows it moves below the main content.
 
 **Looking up a profile**
 - Type a username (3–20 letters or numbers) and press **Enter**.
@@ -62,8 +70,7 @@ Grains & Breads, Soups, Desserts & Sweets, Jams & Sugars, Seeds & Nuts and Drink
 - If no one has saved a profile yet, it shows "No one has saved their favourites yet. Be the first!"
 
 ### 1.2 How the website works
-A short list explaining the navigation bar, My Profile, the Favourites box, the calculator
-and the Explore page.
+Four step cards explaining My Profile, the Favourites box, the calculator and the Explore page.
 
 ### 1.3 Learn section
 
@@ -86,9 +93,11 @@ and the Explore page.
 | Activity level | Little or no exercise (×1.2), light 1–3 days/week (×1.375), moderate 3–5 days/week (×1.55, default), hard 6–7 days/week (×1.725), very hard or physical job (×1.9) |
 | Goal | Lose weight, Maintain weight (default), Gain weight / muscle |
 
-Pressing **Calculate** shows:
+Pressing **Calculate** shows a result card with:
+- The **recommended daily calories** in big numbers (worked out as explained below).
 - **BMI** = weight ÷ height² (in metres), to one decimal place. The WHO category is shown
   next to it: underweight below 18.5, healthy weight 18.5–24.9, overweight 25–29.9, obese 30 or more.
+  A coloured scale from 15 to 40 marks where the BMI falls.
 - **Calories at rest (BMR)**, from the Mifflin-St Jeor equation:
   10 × weight + 6.25 × height − 5 × age, then +5 for men or −161 for women.
 - **Maintenance calories** = BMR × activity level.
@@ -99,18 +108,23 @@ Pressing **Calculate** shows:
 
 **What are Calories?**
 - An explanation of energy in vs. energy out for losing and gaining weight.
-- Two charts side by side: the **10 lowest-calorie foods** and the **10 highest-calorie foods**.
+- Two charts: the **10 lowest-calorie foods** and the **10 highest-calorie foods** (side by side
+  on wide screens, one above the other otherwise).
 
 **What are the Food Groups?**
-- 13 tabs: **Overview** (open by default, with the Irish food pyramid; click it to open the HSE
-  Healthy Eating Guidelines) and one tab for each of the 12 food groups.
-- Each food group tab has a pie chart of **% of calories from protein, carbs and fat** for that
-  group, and a short explanation of the result.
-- The tab you click is highlighted in its own colour, and only its content is shown.
+- 13 rounded buttons, each with an emoji and its own colour: **Overview** (open by default, with
+  the Irish food pyramid; click it to open the HSE Healthy Eating Guidelines) and one for each of
+  the 12 food groups.
+- Each food group panel has a short explanation, a bar showing the **% of calories from protein,
+  carbs and fat** (calculated from the dataset), and a pie chart of the same numbers.
+- The button you click is filled with its colour, the panel is tinted to match, and only that
+  group's content is shown.
 
 **What are Macronutrients?**
-- How many calories one gram of each macro gives: protein 4, carbs 4, fat 9.
-- Four sections that open and close when clicked (+ / −), each with charts and advice:
+- How many calories one gram of each macro gives: protein 4, carbs 4, fat 9, shown as three
+  coloured boxes.
+- Four cards that open and close when clicked (an arrow shows if they are open), each with an
+  icon, a one-line summary, charts and advice:
   - **Proteins**: the 10 highest-protein foods.
   - **Carbohydrates**: the 10 highest-carb foods.
   - **Fats**: the 10 highest-fat foods and the 10 highest in saturated fat, to compare healthier
@@ -130,13 +144,14 @@ The form collects four types of input:
 |---|---|---|---|
 | 1 | Username | Text | 3–20 letters or numbers, no spaces |
 | 2 | Daily calorie goal | Whole number | 800–10000 kcal |
-| 3 | Health goal | Choice (radio buttons) | Lose weight / Maintain weight (default) / Gain weight / muscle |
+| 3 | Health goal | Choice (three clickable cards) | Lose weight / Maintain weight (default) / Gain weight / muscle |
 | 4 | Favourite foods | List (checkboxes) | 1 to 10 different foods from the dataset |
 
 **Choosing foods**
 - All 309 foods are listed in alphabetical order, under a heading for each food group. The
   calories per 100 g are shown next to each food.
 - A **search box** filters the list as you type. A **food group menu** shows only one group.
+- Chosen foods are highlighted in the list.
 - A counter shows how many foods are chosen (e.g. "3 / 10").
 - Chosen foods appear above the list as chips. Clicking a chip removes that food.
 - Once 10 foods are chosen, the other checkboxes are greyed out until one is removed.
@@ -221,7 +236,7 @@ The site works in two ways, and the pages always say which one is in use:
 - **Server checks:** the server checks every profile with the same rules as the form, so bad
   data can't be saved even by skipping the form.
 - **Files the server won't send:** it only sends website files (`.html`, `.css`, `.js`, `.svg`,
-  `.png`, `.ico`, `.json`), so `users.csv` and the Python code can't be downloaded through the site.
+  `.png`, `.ico`, `.json`, fonts and the font licences), so `users.csv` and the Python code can't be downloaded through the site.
 - **Old saved data:** profiles saved by the first version of the website are converted
   automatically. If a username was saved more than once, only its latest entry is kept.
 
@@ -254,6 +269,8 @@ The data and charts are made with three Python scripts, run in this order inside
      - calories must roughly match the macros (drinks are not checked, because alcohol isn't in the data).
 
    It saves `nutrients_cleaned.csv`, `foods.json` and `js/data.js` (the data the website uses).
+The two chart scripts share their fonts, colours and text sizes through **`chartStyle.py`**.
+
 2. **`graphs.py`** (pygal), Algorithm 1: the Top 10 bar charts (protein, carbs, fat, saturated
    fat, fibre, highest calories, lowest calories), saved in `charts/`.
 3. **`pieCharts.py`** (pygal), Algorithm 2: one pie chart per food group showing the % of
@@ -264,8 +281,14 @@ The data and charts are made with three Python scripts, run in this order inside
 ## 6. Other details
 
 - **Browser tab icon:** a grapefruit slice on every page.
+- **Fonts:** headings use **Fraunces** (a soft serif) and text uses **Nunito Sans**. The font
+  files are saved in `fonts/` with their licences, so they work without internet. The
+  pygal charts use the same fonts.
+- **Animations:** sections fade in gently as you scroll to them, and buttons lift slightly when
+  you point at them. These animations are turned off for anyone whose device is set to reduce motion.
 - **Phones and small screens:** the layout stacks into one column (the Favourites box moves
-  below the main content) and the food group tabs wrap onto several lines.
+  below the main content), the navigation links fold into a Menu button, and the food group
+  buttons wrap onto several lines.
 - **Internet needed:** the user charts (Favourites box, chart builder, compare) use Chart.js,
   and the hover tooltips use pygal's script; both load from the internet. Without a connection:
   - the Favourites charts become plain lists;
@@ -274,5 +297,5 @@ The data and charts are made with three Python scripts, run in this order inside
     fibre), which updates as foods are added or removed;
   - the pygal charts still show their values, but without hover tooltips.
 - **Accessibility:** charts have text descriptions for screen readers, tabs and expandable
-  sections report whether they are open, and text that users type is always shown as plain text,
-  never run as code.
+  sections report whether they are open, keyboard users get a clear orange outline and a
+  "Skip to content" link, and text that users type is always shown as plain text, never run as code.

@@ -8,24 +8,33 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="header header-small">
-  <h1>Explore the Data</h1>
-  <p>Search every food, build your own charts and see how the dataset was prepared.</p>
+  <div class="header-inner">
+    <p class="eyebrow">The data</p>
+    <h1>Explore the Data</h1>
+    <p class="tagline">Search every food, build your own charts and see how the dataset was prepared.</p>
+  </div>
 </header>
 
-<nav class="navbar">
-  <a href="artefact.html"><i class="fi fi-bs-home"></i> Home</a>
-  <a href="myProfile.html">My Profile</a>
-  <a href="artefact.html#learn-section">Learn</a>
-  <a href="artefact.html#calculator">Calorie Calculator</a>
-  <a href="explore.html" class="right active">Explore the Data</a>
+<nav class="navbar" aria-label="Main">
+  <a class="brand" href="artefact.html"><img src="favicon.png" alt="" width="26" height="26"> Home</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="artefact.html">Home</a>
+    <a href="myProfile.html">My Profile</a>
+    <a href="artefact.html#learn-section">Learn</a>
+    <a href="artefact.html#calculator">Calorie Calculator</a>
+    <a href="explore.html" class="nav-cta active" aria-current="page">Explore the Data</a>
+  </div>
 </nav>
 
-<main class="explore">
+<main class="explore" id="main-content">
 
   <!-- ===================== 1. How the data was made ===================== -->
   <section class="card">
@@ -147,6 +156,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="js/data.js"></script>
 <script src="js/nutrition.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/explore.js"></script>
 </body>
 </html>

@@ -130,7 +130,7 @@ def home():
 @app.get("/<path:filename>")
 def site_files(filename):
     # Only website files are served (never users.csv or the Python code).
-    if not filename.endswith((".html", ".css", ".js", ".svg", ".png", ".ico", ".json")):
+    if not filename.endswith((".html", ".css", ".js", ".svg", ".png", ".ico", ".json", ".woff2", ".txt")):
         abort(404)
     return send_from_directory(HERE, filename)
 

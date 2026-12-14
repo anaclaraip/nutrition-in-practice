@@ -3,44 +3,60 @@
 
 // ---- Accordions (Proteins / Carbohydrates / Fats / Fibre) ----------------------
 // One loop for every accordion, instead of one copy of the code per accordion.
+// The panel slides open to its full height, then the height limit is removed so
+// it still fits if the window is resized. Closing does the opposite.
 document.querySelectorAll(".accordion").forEach(button => {
+  const panel = button.nextElementSibling;
+  panel.addEventListener("transitionend", () => {
+    if (button.classList.contains("open")) panel.style.maxHeight = "none";
+  });
   button.addEventListener("click", () => {
-    const panel = button.nextElementSibling;
     const open = button.classList.toggle("open");
     button.setAttribute("aria-expanded", open);
-    panel.style.maxHeight = open ? panel.scrollHeight + "px" : null;
+    if (open) {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    } else {
+      panel.style.maxHeight = panel.scrollHeight + "px"; // from "none" back to a number...
+      requestAnimationFrame(() => { panel.style.maxHeight = "0px"; }); // ...so it can slide closed
+    }
   });
 });
 
-// Charts load after the page, so an open panel has to grow when they arrive.
-document.querySelectorAll(".panel .chart").forEach(chart => {
-  chart.addEventListener("load", () => {
-    const panel = chart.closest(".panel");
-    if (panel.style.maxHeight) panel.style.maxHeight = panel.scrollHeight + "px";
-  });
-});
-
-// ---- Food group tabs ------------------------------------------------------------
+// ---- Food group pills -------------------------------------------------------------
+// Each pill and its panel are coloured with the group's colour (data-color).
 function openCategory(button) {
-  document.querySelectorAll(".tabcontent").forEach(t => { t.style.display = "none"; });
+  document.querySelectorAll(".tabcontent").forEach(t => t.classList.remove("open"));
   document.querySelectorAll(".tablink").forEach(b => {
-    b.style.backgroundColor = "";
     b.classList.remove("selected");
     b.setAttribute("aria-selected", "false");
   });
   const tab = document.getElementById(button.dataset.tab);
-  tab.style.display = "block";
-  tab.style.borderColor = button.dataset.color;
-  button.style.backgroundColor = button.dataset.color;
+  tab.classList.add("open");
   button.classList.add("selected");
   button.setAttribute("aria-selected", "true");
 }
 
 document.querySelectorAll(".tablink").forEach(button => {
   button.setAttribute("role", "tab");
+  button.setAttribute("aria-controls", button.dataset.tab);
+  button.style.setProperty("--c", button.dataset.color);
+  document.getElementById(button.dataset.tab).style.setProperty("--c", button.dataset.color);
   button.addEventListener("click", () => openCategory(button));
 });
 openCategory(document.querySelector(".tablink"));
+
+// Under each group's text, a bar showing where its calories come from,
+// calculated from the dataset (the same numbers as the pie chart).
+document.querySelectorAll(".tabcontent[data-category]").forEach(tab => {
+  const s = energyShares(FOODS.filter(f => f.category === tab.dataset.category));
+  tab.querySelector(".tab-text").insertAdjacentHTML("beforeend", energyBarHtml(s));
+});
+
+function energyBarHtml(s) {
+  const seg = (cls, letter, v) => `<span class="${cls}" style="width:${v}%">${v > 8 ? letter + " " + v + "%" : ""}</span>`;
+  return `<div class="energy-bar" role="img" aria-label="Protein ${s.protein}%, carbs ${s.carbs}%, fat ${s.fat}%">
+    ${seg("seg-protein", "P", s.protein)}${seg("seg-carbs", "C", s.carbs)}${seg("seg-fat", "F", s.fat)}</div>`;
+}
 
 // ---- Favourites: one user's profile ------------------------------------------------
 const myBox = document.getElementById("my-favourites");
@@ -61,11 +77,7 @@ function showProfile(profile) {
     <div class="chart-box" id="my-chart-box"><canvas id="my-chart" aria-label="${name}'s favourite foods"></canvas></div>
     <ol class="fallback-list" id="my-list"></ol>
     <p>Where the calories in these foods come from:</p>
-    <div class="energy-bar" role="img" aria-label="Protein ${s.protein}%, carbs ${s.carbs}%, fat ${s.fat}%">
-      <span class="seg-protein" style="width:${s.protein}%">${s.protein > 8 ? "P " + s.protein + "%" : ""}</span>
-      <span class="seg-carbs" style="width:${s.carbs}%">${s.carbs > 8 ? "C " + s.carbs + "%" : ""}</span>
-      <span class="seg-fat" style="width:${s.fat}%">${s.fat > 8 ? "F " + s.fat + "%" : ""}</span>
-    </div>
+    ${energyBarHtml(s)}
     <h4>Tips for you</h4>
     <ul class="tips">${result.tips.map(t => `<li>${t}</li>`).join("")}</ul>
     ${result.missing ? `<p class="small">${result.missing} of your foods are no longer in the cleaned dataset.
@@ -166,13 +178,27 @@ document.getElementById("calc-form").addEventListener("submit", event => {
   const b = bmi(input.weightKg, input.heightCm);
   const c = dailyCalories(input);
   const link = `myProfile.html?calories=${c.target}&goal=${input.goal}`;
+  // The BMI scale goes from 15 to 40. The coloured zones in style.css match the
+  // WHO limits: 18.5 (14%), 25 (40%) and 30 (60%).
+  const markerPos = Math.min(100, Math.max(0, ((b.value - 15) / (40 - 15)) * 100));
   document.getElementById("calc-result").innerHTML = `
-    <p>Your BMI is <b>${b.value}</b>, which the WHO classifies as <b>${b.category}</b>.</p>
-    <p>Your body uses about <b>${c.bmr} kcal</b> a day at rest, and about <b>${c.maintenance} kcal</b>
-       with your activity level.</p>
-    <p>To <b>${GOAL_TEXT[input.goal]}</b>, aim for around <b class="big">${c.target} kcal a day</b>.</p>
-    <p class="small">This is an estimate. Everyone is different, so watch how your weight changes over a few weeks and adjust.</p>
-    <a class="button-link" href="${link}">Use ${c.target} kcal in My Profile</a>`;
+    <div class="result-big">
+      <span class="number">${c.target.toLocaleString("en-IE")}</span>
+      <span class="unit">kcal a day to ${GOAL_TEXT[input.goal]}</span>
+    </div>
+    <div class="result-details">
+      <p>Your BMI is <b>${b.value}</b>, which the WHO classifies as <b>${b.category}</b>.</p>
+      <div class="bmi-scale" role="img" aria-label="BMI ${b.value} on a scale from 15 to 40">
+        <div class="bmi-track"><span class="bmi-marker" style="left:${markerPos}%"></span></div>
+        <div class="bmi-labels"><span style="left:7%">Under</span><span style="left:27%">Healthy</span><span style="left:50%">Over</span><span style="left:80%">Obese</span></div>
+      </div>
+      <p>Your body uses about <b>${c.bmr} kcal</b> a day at rest, and about <b>${c.maintenance} kcal</b>
+         with your activity level.</p>
+    </div>
+    <div class="result-actions">
+      <a class="button-link" href="${link}">Use ${c.target} kcal in My Profile</a>
+      <span class="small">This is an estimate. Everyone is different, so watch how your weight changes over a few weeks and adjust.</span>
+    </div>`;
 });
 
 // ---- Start ------------------------------------------------------------------------

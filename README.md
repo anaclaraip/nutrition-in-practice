@@ -29,6 +29,8 @@ Run these from inside `Artefact/`, in this order:
 | `graphs.py` | Algorithm 1: Top 10 bar charts for each nutrient, saved in `charts/` |
 | `pieCharts.py` | Algorithm 2: the % of calories from each macro per food group, saved in `charts/` |
 
+Both chart scripts take their fonts and colours from `chartStyle.py`.
+
 ## Pages
 
 For a full description of every feature, see [FEATURES.md](FEATURES.md).
