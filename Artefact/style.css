@@ -53,6 +53,7 @@
   --carbs: #d6408c;
   --fat: #c9a400;
   --fiber: #4a7c2a;
+  --salt: #4f6d8f;
 
   --ink: #2b2118;
   --muted: #6b5a4e;
@@ -582,6 +583,7 @@ blockquote cite {
 .accordion-carbs { --c: var(--carbs); }
 .accordion-fat { --c: #a68700; }
 .accordion-fiber { --c: var(--fiber); }
+.accordion-salt { --c: var(--salt); }
 
 .panel {
   max-height: 0;
@@ -604,6 +606,7 @@ blockquote cite {
 .tip-carbs { background-color: #ffe6f2; border-left: 6px solid var(--carbs); }
 .tip-fat { background-color: #fff6c2; border-left: 6px solid var(--fat); }
 .tip-fiber { background-color: #e3f0d8; border-left: 6px solid var(--fiber); }
+.tip-salt { background-color: #e2e9f1; border-left: 6px solid var(--salt); }
 
 /* ---------- Footer ---------- */
 .footer {

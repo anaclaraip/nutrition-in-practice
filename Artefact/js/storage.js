@@ -62,8 +62,11 @@ const UserStore = (() => {
 
   function favouritesLocal() {
     const users = readLocal();
+    // Only foods still in the food list count (old profiles may have Kaggle foods).
+    const current = new Set(FOODS.map(f => f.food));
     const counts = {};
-    users.forEach(u => u.foods.forEach(food => { counts[food] = (counts[food] || 0) + 1; }));
+    users.forEach(u => u.foods.filter(food => current.has(food))
+      .forEach(food => { counts[food] = (counts[food] || 0) + 1; }));
     const top = Object.keys(counts)
       .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
       .slice(0, 10)

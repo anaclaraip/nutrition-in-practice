@@ -39,29 +39,32 @@
   <!-- ===================== 1. How the data was made ===================== -->
   <section class="card">
     <h2>How this data was made</h2>
-    <p>The website runs on a dataset of foods from Kaggle. Before it could be used, it went through
-       a Python pipeline. Each box shows how many foods were left after that step:</p>
+    <p>The website runs on the <b>German Nutrient Database (BLS 4.0)</b> from the Max Rubner-Institut, one of the
+       most complete food databases in Europe. It lists 7,140 foods with 138 nutrients each. Before the website could
+       use it, it went through a Python pipeline. Each box shows how many foods were left after that step:</p>
     <ol class="pipeline" id="pipeline"></ol>
 
     <div class="before-after">
       <div>
         <h4>Before: a row from the raw file</h4>
-        <pre>Milk skim, 1 qt., 984, 360, 36, t, t, 0, 52</pre>
-        <p class="small">Food, portion, grams, calories, protein, fat, sat. fat, fibre, carbs.
-           Portions are all different sizes, and "t" means a trace (almost zero).</p>
+        <pre>P150000, Wheat beer filtered, 40, 0.496, TR, 0, 2.433, 0.058, TR, 0.0032</pre>
+        <p class="small">Code, food, calories, protein, fat, sat. fat, carbs, sugar, fibre, salt (per 100 g), out of
+           418 columns. "TR" means a trace (almost zero). Other rows use "&lt;LOD" (too little to measure)
+           or "-" (not known).</p>
       </div>
       <div>
         <h4>After: the same food, cleaned</h4>
-        <pre>Milk skim, 36.6 kcal, 3.7 g protein, 0 g fat, 0 g sat. fat, 0 g fibre, 5.3 g carbs</pre>
-        <p class="small">Every value is now per 100 g, so all foods can be compared fairly.</p>
+        <pre>Wheat beer filtered (Drinks), 40 kcal, 0.5 g protein, 0 g fat, 0 g sat. fat, 2.4 g carbs, 0.1 g sugar, 0 g fibre, 0 g salt</pre>
+        <p class="small">Traces became 0, unknown values stay empty ("–" on the site), and the food got one of the
+           site's 15 food groups. Most of the 40 kcal come from alcohol, which isn't a macro.</p>
       </div>
     </div>
 
     <details>
       <summary>Which files do what?</summary>
       <ul>
-        <li><code>cleaningData.py</code> (pandas): cleans <code>nutrients_csvfile.csv</code> and saves
-            <code>nutrients_cleaned.csv</code>, <code>foods.json</code> and <code>js/data.js</code>.</li>
+        <li><code>cleaningData.py</code> (pandas): reads the BLS Excel file, keeps the foods and nutrients the site
+            needs and saves <code>nutrients_cleaned.csv</code>, <code>foods.json</code> and <code>js/data.js</code>.</li>
         <li><code>graphs.py</code> (pygal): Algorithm 1, the Top 10 bar charts for each nutrient.</li>
         <li><code>pieCharts.py</code> (pygal): Algorithm 2, the % of calories from each macro in each food group.</li>
         <li><code>app.py</code> (Flask): the server that saves user profiles in <code>users.csv</code>
@@ -71,12 +74,20 @@
       </ul>
     </details>
     <details>
-      <summary>Why were some foods removed by validation?</summary>
-      <p>The data was checked against rules that must always be true. Saturated fat can't be more than total fat,
-         fibre can't be more than total carbs, 100 g of food can't contain more than 100 g of protein, fat and carbs,
-         and the calories must roughly match the macros (4 kcal per gram of protein or carbs, 9 per gram of fat).
-         Rows that broke these rules had typing mistakes in the original source, so they were removed rather than
-         shown with wrong numbers.</p>
+      <summary>Why only 3,000 of the 7,140 foods?</summary>
+      <p>Most foods in the database come in several versions: raw, deep-frozen, boiled, fried, braised...
+         The website keeps only the basic version of each food (the last two digits of its code are "00"),
+         so the lists aren't full of near-duplicates. Recipes and whole dishes (about 2,000 of them) and
+         salt, spices and additives (eaten in tiny amounts) were also left out.</p>
+    </details>
+    <details>
+      <summary>How was the data checked?</summary>
+      <p>Every food was checked against rules that must always be true. Saturated fat can't be more than total fat,
+         sugar can't be more than total carbs, 100 g of food can't contain much more than 100 g of protein, fat, carbs
+         and fibre, and the calories must match the nutrients. The database calculates energy with a published
+         formula (4 kcal per gram of protein or carbs, 9 per gram of fat, 2 for fibre, 7 for alcohol and a little
+         for organic acids and sugar alcohols), so the check recalculates it. All 3,057 foods passed: this
+         database is much cleaner than the Kaggle dataset the site used before, where 13 rows had to be removed.</p>
     </details>
   </section>
 
@@ -126,7 +137,7 @@
       <input type="search" id="table-search" placeholder="Search foods...">
       <select id="table-category" aria-label="Filter by food group"><option value="">All food groups</option></select>
     </div>
-    <p class="small">Click a column heading to sort. All values are per 100 g.</p>
+    <p class="small">Click a column heading to sort. All values are per 100 g; "–" means the value isn't known.</p>
     <div class="table-wrap">
       <table id="food-table">
         <thead>
@@ -139,7 +150,9 @@
             <th data-key="carbs" aria-sort="none">Carbs (g)</th>
             <th data-key="fat" aria-sort="none">Fat (g)</th>
             <th data-key="satFat" aria-sort="none">Sat. fat (g)</th>
+            <th data-key="sugar" aria-sort="none">Sugar (g)</th>
             <th data-key="fiber" aria-sort="none">Fibre (g)</th>
+            <th data-key="salt" aria-sort="none">Salt (g)</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -150,7 +163,8 @@
 
 <footer class="footer">
   <h2>Thank you for your visit!</h2>
-  <p>Data: “Food Nutrition Analysis + EDA” dataset by Niharika Pandit on Kaggle.</p>
+  <p>Data: <a href="https://blsdb.de/" target="_blank" rel="noopener">German Nutrient Database (BLS 4.0)</a>, Max Rubner-Institut,
+     licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>

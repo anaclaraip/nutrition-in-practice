@@ -116,6 +116,8 @@ def favourites():
     """Count how many users chose each food, using pandas."""
     users = read_users()
     votes = pd.Series([food for u in users.values() for food in u["foods"]], dtype=str)
+    # Old profiles can still contain foods from the Kaggle dataset: skip those.
+    votes = votes[votes.isin(FOOD_NAMES)]
     top = votes.value_counts().head(10)
     return jsonify(users=len(users),
                    top=[{"food": food, "votes": int(n)} for food, n in top.items()])

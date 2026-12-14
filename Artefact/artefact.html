@@ -76,7 +76,7 @@
       <ol class="steps">
         <li><span class="step-icon" aria-hidden="true">👤</span>
           <div>In <a href="myProfile.html"><b>My Profile</b></a>, choose a username, your daily calorie goal, your health goal and up to
-          10 favourite foods from a list of over 300 foods.</div></li>
+          10 favourite foods from a list of over 3,000 foods.</div></li>
         <li><span class="step-icon" aria-hidden="true">♥</span>
           <div>Type your username in the <b>Favourites</b> box to see a chart of your favourite foods,
           tips based on your goal, and the foods that are most popular with all users.</div></li>
@@ -162,10 +162,10 @@
           <li>Everyone should pay attention to energy in vs. energy out, but calories matter most if you want to
               lose or gain weight, because your results depend directly on them.</li>
           <li><b>To lose weight</b>, you need to burn more calories than you eat. The first chart shows the
-              lowest-calorie foods in the dataset: diet soft drinks, club soda, coffee, tea, parsley, mushrooms,
-              bouillon, cantaloupe, cucumbers and celery.</li>
+              lowest-calorie foods (drinks left out): salad leaves like endive, romaine and iceberg lettuce,
+              cucumber and pak choi, all with less than 20 kcal per 100 g.</li>
           <li><b>To gain weight</b>, you need to eat more calories than you burn. The second chart shows the
-              highest-calorie foods: fats and oils like lard, olive and corn oil, mayonnaise, margarine and butter.
+              highest-calorie foods: pure fats and oils, which all have about 900 kcal per 100 g.
               Small amounts add a lot of energy, so use them wisely.</li>
         </ul>
         <div class="chart-pair">
@@ -188,18 +188,21 @@
 
         <div class="tabs" id="food-group-tabs" role="tablist" aria-label="Food groups">
           <button class="tablink" data-tab="FoodCategories" data-color="#8fbc8f"><span aria-hidden="true">🍽️</span> Overview</button>
-          <button class="tablink" data-tab="Meats" data-color="#cd754c"><span aria-hidden="true">🍗</span> Meats</button>
-          <button class="tablink" data-tab="Grains" data-color="#edc478"><span aria-hidden="true">🍞</span> Grains</button>
-          <button class="tablink" data-tab="Seeds" data-color="#e4c49b"><span aria-hidden="true">🥜</span> Seeds</button>
-          <button class="tablink" data-tab="Jams" data-color="#ffc966"><span aria-hidden="true">🍯</span> Jams</button>
-          <button class="tablink" data-tab="FatsOils" data-color="#ffff99"><span aria-hidden="true">🧈</span> Fats</button>
-          <button class="tablink" data-tab="Soups" data-color="#98fb98"><span aria-hidden="true">🍲</span> Soups</button>
-          <button class="tablink" data-tab="Drinks" data-color="#cfb0cf"><span aria-hidden="true">🥤</span> Drinks</button>
-          <button class="tablink" data-tab="Dairy" data-color="#91a8ee"><span aria-hidden="true">🧀</span> Dairy</button>
-          <button class="tablink" data-tab="Sweets" data-color="#ff99ff"><span aria-hidden="true">🍰</span> Sweets</button>
+          <button class="tablink" data-tab="Meat" data-color="#cd754c"><span aria-hidden="true">🥩</span> Meat</button>
+          <button class="tablink" data-tab="Poultry" data-color="#e0a070"><span aria-hidden="true">🍗</span> Poultry</button>
+          <button class="tablink" data-tab="Sausages" data-color="#d98b8b"><span aria-hidden="true">🌭</span> Sausages</button>
           <button class="tablink" data-tab="Seafood" data-color="#9fc4c6"><span aria-hidden="true">🐟</span> Seafood</button>
-          <button class="tablink" data-tab="Fruits" data-color="#ff8095"><span aria-hidden="true">🍓</span> Fruits</button>
+          <button class="tablink" data-tab="Dairy" data-color="#91a8ee"><span aria-hidden="true">🧀</span> Dairy</button>
+          <button class="tablink" data-tab="Grains" data-color="#edc478"><span aria-hidden="true">🌾</span> Grains</button>
+          <button class="tablink" data-tab="Bread" data-color="#d9a95f"><span aria-hidden="true">🍞</span> Bread</button>
+          <button class="tablink" data-tab="Potatoes" data-color="#c8b06b"><span aria-hidden="true">🥔</span> Potatoes</button>
+          <button class="tablink" data-tab="Pulses" data-color="#e4c49b"><span aria-hidden="true">🥜</span> Nuts & pulses</button>
           <button class="tablink" data-tab="Vegetables" data-color="#8cff1a"><span aria-hidden="true">🥦</span> Veggies</button>
+          <button class="tablink" data-tab="Fruits" data-color="#ff8095"><span aria-hidden="true">🍓</span> Fruit</button>
+          <button class="tablink" data-tab="Oils" data-color="#ffff99"><span aria-hidden="true">🧈</span> Oils</button>
+          <button class="tablink" data-tab="Cakes" data-color="#ff99ff"><span aria-hidden="true">🍰</span> Cakes</button>
+          <button class="tablink" data-tab="Sweets" data-color="#ffc966"><span aria-hidden="true">🍬</span> Sweets</button>
+          <button class="tablink" data-tab="Drinks" data-color="#cfb0cf"><span aria-hidden="true">🥤</span> Drinks</button>
         </div>
 
         <div id="FoodCategories" class="tabcontent tab-overview" role="tabpanel">
@@ -214,107 +217,124 @@
                  alt="The Irish food pyramid"></a>
         </div>
 
-        <div id="Meats" class="tabcontent" role="tabpanel" data-category="Meat, Poultry">
+        <div id="Meat" class="tabcontent" role="tabpanel" data-category="Meat">
           <div class="tab-text">
-            <h3>Meat and Poultry</h3>
-            <p>About two thirds of the calories in meat come from <b>fat (67%)</b> and one third from <b>protein (31%)</b>.
-              Lean cuts, like lean ground beef, round steak or chicken, move that balance towards protein.</p>
+            <h3>Meat</h3>
+            <p>About <b>61%</b> of the calories in meat come from fat and <b>39%</b> from protein, because many cuts in the database are fatty (belly, neck, fat tissue). Lean cuts like fillet, lean mince or topside move the balance a long way towards protein.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_meat_poultry.svg" aria-label="Pie chart: Meat and Poultry, 31% protein, 2% carbs, 67% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_meat.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Meat"></object>
         </div>
 
-        <div id="Grains" class="tabcontent" role="tabpanel" data-category="Breads, cereals, fastfood,grains">
+        <div id="Poultry" class="tabcontent" role="tabpanel" data-category="Poultry, game & offal">
           <div class="tab-text">
-            <h3>Grains, Breads, Cereals and Fast Food</h3>
-            <p>Most of the energy in this group comes from <b>carbohydrates (71%)</b>, with 16% from fat and 13% from protein.
-              Whole grains like oatmeal, wheat germ and whole-wheat bread also give you fibre.</p>
+            <h3>Poultry, Game and Offal</h3>
+            <p>Chicken, turkey, duck, game and offal are split almost evenly: <b>50% protein</b> and 49% fat. Skin and fatty birds like duck and goose add the fat; skinless chicken or turkey breast is one of the leanest protein sources there is.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_breads_cereals_fastfood_grains.svg" aria-label="Pie chart: Grains, 13% protein, 71% carbs, 16% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_poultry_game_offal.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Poultry, Game and Offal"></object>
         </div>
 
-        <div id="Seeds" class="tabcontent" role="tabpanel" data-category="Seeds and Nuts">
+        <div id="Sausages" class="tabcontent" role="tabpanel" data-category="Sausages & cold cuts">
           <div class="tab-text">
-            <h3>Seeds and Nuts</h3>
-            <p>Around <b>three quarters (76%)</b> of the calories in seeds and nuts come from fat, mostly the healthier
-              unsaturated kind, and about 11% from protein. They are nutritious but very calorie-dense.</p>
+            <h3>Sausages and Cold Cuts</h3>
+            <p>Sausages and cold cuts get about <b>70%</b> of their calories from fat and only 28% from protein. Many are also very salty, so they are best eaten in small amounts.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_seeds_and_nuts.svg" aria-label="Pie chart: Seeds and Nuts, 11% protein, 13% carbs, 76% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_sausages_cold_cuts.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Sausages and Cold Cuts"></object>
         </div>
 
-        <div id="Jams" class="tabcontent" role="tabpanel" data-category="Jams, Jellies">
-          <div class="tab-text">
-            <h3>Jams, Jellies and Sugars</h3>
-            <p>This group is made of <b>only carbohydrates</b>, almost all of it sugar.</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_jams_jellies.svg" aria-label="Pie chart: Jams and Jellies, 100% carbs"></object>
-        </div>
-
-        <div id="FatsOils" class="tabcontent" role="tabpanel" data-category="Fats, Oils, Shortenings">
-          <div class="tab-text">
-            <h3>Fats, Oils and Shortenings</h3>
-            <p>As expected, <b>98%</b> of the calories in this group come from fat.</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_fats_oils_shortenings.svg" aria-label="Pie chart: Fats and Oils, 98% fat"></object>
-        </div>
-
-        <div id="Soups" class="tabcontent" role="tabpanel" data-category="Soups">
-          <div class="tab-text">
-            <h3>Soups</h3>
-            <p>Soups are one of the more balanced groups: about <b>half carbohydrates (50%)</b>, 31% fat and 19% protein.</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_soups.svg" aria-label="Pie chart: Soups, 19% protein, 50% carbs, 31% fat"></object>
-        </div>
-
-        <div id="Drinks" class="tabcontent" role="tabpanel" data-category="Drinks,Alcohol, Beverages">
-          <div class="tab-text">
-            <h3>Drinks, Alcohol and Beverages</h3>
-            <p>All the calories counted here come from <b>carbohydrates</b> (sugar). The dataset doesn't list alcohol
-              (7 kcal per gram), so the real calories in beer, wine and gin are higher than their carbs show.</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_drinks_alcohol_beverages.svg" aria-label="Pie chart: Drinks, 100% carbs"></object>
-        </div>
-
-        <div id="Dairy" class="tabcontent" role="tabpanel" data-category="Dairy products">
-          <div class="tab-text">
-            <h3>Dairy and Eggs</h3>
-            <p>Over half of the calories in dairy come from <b>fat (57%)</b>, with 23% from protein and 19% from carbs.
-              Skim milk and uncreamed cottage cheese are the high-protein, low-fat choices.</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_dairy_products.svg" aria-label="Pie chart: Dairy, 23% protein, 19% carbs, 57% fat"></object>
-        </div>
-
-        <div id="Sweets" class="tabcontent" role="tabpanel" data-category="Desserts, sweets">
-          <div class="tab-text">
-            <h3>Desserts and Sweets</h3>
-            <p>Desserts and sweets are high in <b>carbohydrates (73%)</b> and fat (23%), and very low in protein (only 4%).</p>
-          </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_desserts_sweets.svg" aria-label="Pie chart: Desserts, 4% protein, 73% carbs, 23% fat"></object>
-        </div>
-
-        <div id="Seafood" class="tabcontent" role="tabpanel" data-category="Fish, Seafood">
+        <div id="Seafood" class="tabcontent" role="tabpanel" data-category="Fish & seafood">
           <div class="tab-text">
             <h3>Fish and Seafood</h3>
-            <p>Fish and seafood are the <b>highest-protein group (58%)</b>, and the rest comes mostly from healthy fats (39%).</p>
+            <p>Fish and seafood are the <b>highest-protein group (53%)</b>. The rest comes mostly from fat (44%), much of it the healthy omega-3 fats in oily fish like salmon, herring and mackerel.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_fish_seafood.svg" aria-label="Pie chart: Fish and Seafood, 58% protein, 3% carbs, 39% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_fish_seafood.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Fish and Seafood"></object>
         </div>
 
-        <div id="Fruits" class="tabcontent" role="tabpanel" data-category="Fruits">
+        <div id="Dairy" class="tabcontent" role="tabpanel" data-category="Dairy & eggs">
           <div class="tab-text">
-            <h3>Fruits</h3>
-            <p>Fruits get <b>90%</b> of their calories from carbohydrates (natural sugars). Avocado and olives are the
-              exceptions, as they are high in fat.</p>
+            <h3>Dairy and Eggs</h3>
+            <p>Over half of the calories in dairy and eggs come from <b>fat (63%)</b>, with 27% from protein and 11% from carbs (the milk sugar lactose). Low-fat quark, skyr, cottage cheese and egg whites are the high-protein, low-fat choices.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_fruits.svg" aria-label="Pie chart: Fruits, 3% protein, 90% carbs, 7% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_dairy_eggs.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Dairy and Eggs"></object>
+        </div>
+
+        <div id="Grains" class="tabcontent" role="tabpanel" data-category="Grains & cereals">
+          <div class="tab-text">
+            <h3>Grains, Cereals and Pasta</h3>
+            <p>Most of the energy in grains, cereals and pasta comes from <b>carbohydrates (74%)</b>, with 14% from protein and 13% from fat. Whole grains like oats, wholemeal pasta and bran also give you fibre.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_grains_cereals.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Grains, Cereals and Pasta"></object>
+        </div>
+
+        <div id="Bread" class="tabcontent" role="tabpanel" data-category="Bread & bakery">
+          <div class="tab-text">
+            <h3>Bread and Bakery</h3>
+            <p>Bread gets about <b>71%</b> of its calories from carbohydrates, 14% from protein and 15% from fat. Wholemeal and rye breads have much more fibre than white bread.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_bread_bakery.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Bread and Bakery"></object>
+        </div>
+
+        <div id="Potatoes" class="tabcontent" role="tabpanel" data-category="Potatoes & starches">
+          <div class="tab-text">
+            <h3>Potatoes and Starches</h3>
+            <p>Potatoes, sweet potatoes and starches get <b>70%</b> of their calories from carbohydrates. The 24% from fat comes from potato crisps and sticks, not from the potato itself (a raw potato has almost no fat).</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_potatoes_starches.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Potatoes and Starches"></object>
+        </div>
+
+        <div id="Pulses" class="tabcontent" role="tabpanel" data-category="Pulses, nuts & tofu">
+          <div class="tab-text">
+            <h3>Pulses, Nuts, Seeds and Tofu</h3>
+            <p>This group mixes two kinds of food. Nuts and seeds are very high in fat, so on average <b>69%</b> of the calories come from fat. Lentils, beans, chickpeas and tofu are the opposite: low in fat and full of protein and fibre.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_pulses_nuts_tofu.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Pulses, Nuts, Seeds and Tofu"></object>
         </div>
 
         <div id="Vegetables" class="tabcontent" role="tabpanel" data-category="Vegetables">
           <div class="tab-text">
-            <h3>Vegetables</h3>
-            <p>Vegetables get about <b>two thirds (65%)</b> of their calories from carbohydrates and 16% from protein. The 19%
-              from fat comes mostly from fried and buttered potato dishes, not the vegetables themselves.</p>
+            <h3>Vegetables and Mushrooms</h3>
+            <p>Vegetables get about <b>half (47%)</b> of their calories from carbohydrates and a surprising <b>36%</b> from protein. They have so few calories that the protein in leafy greens and mushrooms counts for a lot. They are also full of fibre and vitamins.</p>
           </div>
-          <object class="chart" type="image/svg+xml" data="charts/pie_vegetables.svg" aria-label="Pie chart: Vegetables, 16% protein, 65% carbs, 19% fat"></object>
+          <object class="chart" type="image/svg+xml" data="charts/pie_vegetables.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Vegetables and Mushrooms"></object>
+        </div>
+
+        <div id="Fruits" class="tabcontent" role="tabpanel" data-category="Fruit">
+          <div class="tab-text">
+            <h3>Fruit</h3>
+            <p>Fruit gets <b>83%</b> of its calories from carbohydrates (natural sugars). The exceptions are avocado, deep-fried banana chips and nut butters listed with fruit, which are high in fat.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_fruit.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Fruit"></object>
+        </div>
+
+        <div id="Oils" class="tabcontent" role="tabpanel" data-category="Oils & fats">
+          <div class="tab-text">
+            <h3>Oils and Fats</h3>
+            <p>As expected, <b>99%</b> of the calories in oils, butter and lard come from fat. They all have about 900 kcal per 100 g, but plant oils like olive and rapeseed oil have much less saturated fat than butter, lard or coconut oil.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_oils_fats.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Oils and Fats"></object>
+        </div>
+
+        <div id="Cakes" class="tabcontent" role="tabpanel" data-category="Cakes, biscuits & snacks">
+          <div class="tab-text">
+            <h3>Cakes, Biscuits and Snacks</h3>
+            <p>Cakes, biscuits, pastries and savoury snacks are almost half carbohydrates (<b>47%</b>) and half fat (<b>45%</b>), with very little protein (8%). That mix of sugar, flour and fat makes them very easy to overeat.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_cakes_biscuits_snacks.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Cakes, Biscuits and Snacks"></object>
+        </div>
+
+        <div id="Sweets" class="tabcontent" role="tabpanel" data-category="Sweets & sugar">
+          <div class="tab-text">
+            <h3>Sweets and Sugar</h3>
+            <p>Sugar, honey, jam and sweets get <b>53%</b> of their calories from carbohydrates (mostly sugar) and 42% from fat, which comes from chocolate and nougat.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_sweets_sugar.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Sweets and Sugar"></object>
+        </div>
+
+        <div id="Drinks" class="tabcontent" role="tabpanel" data-category="Drinks">
+          <div class="tab-text">
+            <h3>Drinks</h3>
+            <p>The calories counted here are mostly <b>carbohydrates (81%)</b>, from sugar in juices and soft drinks. The pie leaves out <b>alcohol</b> (7 kcal per gram), so beer, wine and spirits have more calories than their protein, carbs and fat show.</p>
+          </div>
+          <object class="chart" type="image/svg+xml" data="charts/pie_drinks.svg" aria-label="Pie chart: % of calories from protein, carbs and fat in Drinks"></object>
         </div>
       </section>
 
@@ -336,9 +356,10 @@
           <div class="panel">
             <div class="panel-inner">
               <object class="chart" type="image/svg+xml" data="charts/top_protein.svg" aria-label="Bar chart of the 10 highest-protein foods"></object>
-              <div class="tip tip-protein">For a diet <b>higher in protein</b>, the charts point to lean options like tuna,
-                flounder, lean ground beef, round steak and skim milk. Pair them with fibre-rich foods to keep your gut
-                working as it should.</div>
+              <div class="tip tip-protein">The top of this chart is soya, nutritional yeast, seeds and hard cheese, which are
+                dry foods, so their protein is concentrated. For a diet <b>higher in protein</b> in everyday portions, lean fish,
+                chicken or turkey breast, lean mince, quark, skyr, eggs and lentils are great choices. Pair them with fibre-rich
+                foods to keep your gut working as it should.</div>
             </div>
           </div>
 
@@ -349,7 +370,7 @@
             <div class="panel-inner">
               <object class="chart" type="image/svg+xml" data="charts/top_carbs.svg" aria-label="Bar chart of the 10 highest-carbohydrate foods"></object>
               <div class="tip tip-carbs">For a diet <b>lower in carbohydrates</b>, cut down on the foods at the top of this chart:
-                hard candies, sugar, sweetened cereals and fudge. These are mostly sugar. Carbs from fruit, vegetables
+                sugar, sprinkles and sweets. These are pure sugar. Carbs from fruit, vegetables
                 and whole grains come with fibre and vitamins, so keep those.</div>
             </div>
           </div>
@@ -361,8 +382,9 @@
             <div class="panel-inner">
               <object class="chart" type="image/svg+xml" data="charts/top_fats.svg" aria-label="Bar chart of the 10 highest-fat foods"></object>
               <object class="chart" type="image/svg+xml" data="charts/top_satfat.svg" aria-label="Bar chart of the 10 foods highest in saturated fat"></object>
-              <div class="tip tip-fat">Not all fats are the same. Compare the two charts: oils like olive, corn and safflower are
-                high in fat but low in <b>saturated</b> fat, while lard, hydrogenated cooking fat and butter are high in both.
+              <div class="tip tip-fat">Not all fats are the same. Compare the two charts: almost every oil is 100% fat, but only
+                coconut and palm fat, butter and cocoa butter are also high in <b>saturated</b> fat. Olive, rapeseed and nut oils are mostly
+                the healthier unsaturated kind.
                 If you have heart disease or high cholesterol, cut down on saturated fat first. You still need some fat to stay healthy :)</div>
             </div>
           </div>
@@ -374,8 +396,19 @@
             <div class="panel-inner">
               <object class="chart" type="image/svg+xml" data="charts/top_fiber.svg" aria-label="Bar chart of the 10 highest-fibre foods"></object>
               <div class="tip tip-fiber">Fibre is a type of carbohydrate your body can't digest. It keeps you full for longer and helps
-                digestion. Seeds, berries like raspberries and blackberries, dried figs and wheat germ are the
-                best sources in this dataset.</div>
+                digestion. Bran, chia seeds, beans and lentils are the best sources in this database.</div>
+            </div>
+          </div>
+
+          <button class="accordion accordion-salt" aria-expanded="false">
+            <span class="acc-icon" aria-hidden="true">🧂</span><span class="acc-title">Salt</span>
+            <span class="acc-sub">Not a macro, but worth watching</span></button>
+          <div class="panel">
+            <div class="panel-inner">
+              <object class="chart" type="image/svg+xml" data="charts/top_salt.svg" aria-label="Bar chart of the 10 saltiest foods"></object>
+              <div class="tip tip-salt">Salt has no calories, but too much of it raises blood pressure. Adults should eat
+                <b>less than 5 g a day</b> (WHO). Salted fish, miso and cured ham are at the top of this chart; sausages, cheese,
+                bread and ready meals are where most of our everyday salt comes from. A food with more than 1.5 g per 100 g is high in salt.</div>
             </div>
           </div>
         </div>
@@ -386,7 +419,9 @@
 
 <footer class="footer">
   <h2>Thank you for your visit!</h2>
-  <p>Data: “Food Nutrition Analysis + EDA” dataset by Niharika Pandit on Kaggle, cleaned with Python (pandas) and charted with pygal.</p>
+  <p>Data: <a href="https://blsdb.de/" target="_blank" rel="noopener">German Nutrient Database (BLS 4.0)</a>, Max Rubner-Institut,
+     licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+     Selected and grouped with Python (pandas) and charted with pygal.</p>
   <p><a href="#" class="to-top">Back to top ↑</a></p>
 </footer>
 

@@ -1,7 +1,11 @@
 # Health Goals Through Nutrition
 
-A website that uses data analysis of a Kaggle food dataset to help people learn about
-nutrition and work towards their health goals. Originally made as an LCCS coursework project.
+A website that uses data analysis of the German Nutrient Database (BLS 4.0) to help people
+learn about nutrition and work towards their health goals. Originally made as an LCCS coursework
+project with a Kaggle food dataset; it now uses 3,057 foods from the BLS.
+
+Data: Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut, licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). <https://blsdb.de/>
 
 ## Run it
 
@@ -21,11 +25,16 @@ In that case profiles are only kept in that browser (localStorage).
 
 ## Rebuild the data and charts
 
-Run these from inside `Artefact/`, in this order:
+The cleaned data is already in the repository, so this is only needed to change it. First
+download `BLS_4_0_2025_DE.zip` from <https://blsdb.de/> and unzip it so this file exists:
+`bls_raw/extracted/BLS_4_0_2025_DE/BLS_4_0_Daten_2025_DE.xlsx` (the `bls_raw/` folder is not
+committed).
+
+Then run these from inside `Artefact/`, in this order:
 
 | Script | What it does |
 |---|---|
-| `cleaningData.py` | Cleans `nutrients_csvfile.csv` and writes `nutrients_cleaned.csv`, `foods.json` and `js/data.js` |
+| `cleaningData.py` | Picks the foods and nutrients from the BLS Excel file and writes `nutrients_cleaned.csv`, `foods.json` and `js/data.js` (takes about 40 seconds) |
 | `graphs.py` | Algorithm 1: Top 10 bar charts for each nutrient, saved in `charts/` |
 | `pieCharts.py` | Algorithm 2: the % of calories from each macro per food group, saved in `charts/` |
 

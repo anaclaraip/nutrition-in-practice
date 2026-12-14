@@ -6,28 +6,23 @@ const MACRO_COLOURS = {
   carbs: "#d6408c",
   fat: "#c9a400",
   fiber: "#4a7c2a",
+  sugar: "#b0306e",
+  salt: "#4f6d8f",
   calories: "#cc3600",
 };
 
 // Food name -> food object, for quick lookups.
 const FOOD_BY_NAME = new Map(FOODS.map(f => [f.food, f]));
 
-// Shorter category names for buttons and tables.
-const CATEGORY_LABELS = {
-  "Dairy products": "Dairy",
-  "Fats, Oils, Shortenings": "Fats & Oils",
-  "Meat, Poultry": "Meat & Poultry",
-  "Fish, Seafood": "Fish & Seafood",
-  "Vegetables": "Vegetables",
-  "Fruits": "Fruits",
-  "Breads, cereals, fastfood,grains": "Grains & Breads",
-  "Soups": "Soups",
-  "Desserts, sweets": "Desserts & Sweets",
-  "Jams, Jellies": "Jams & Sugars",
-  "Seeds and Nuts": "Seeds & Nuts",
-  "Drinks,Alcohol, Beverages": "Drinks",
-};
-const categoryLabel = c => CATEGORY_LABELS[c] || c;
+// The food groups, in the order they are listed on the site.
+const CATEGORIES = [...new Set(FOODS.map(f => f.category))].sort();
+
+// "Traffic light" limits per 100 g from the UK Food Standards Agency:
+// above these, a food is high in sugar or salt.
+const HIGH = { sugar: 22.5, salt: 1.5 };
+
+// A few values are unknown in the database (null). They are shown as "–".
+const show = v => (v === null || v === undefined ? "–" : v);
 
 // Recommended share of daily calories from each macro for adults
 // (Acceptable Macronutrient Distribution Ranges, US Institute of Medicine).
@@ -66,9 +61,11 @@ function energyShares(foods) {
   };
 }
 
+// Average of one nutrient. Unknown values (null) are skipped, not counted as 0.
 function average(foods, key) {
-  if (foods.length === 0) return 0;
-  return foods.reduce((sum, f) => sum + f[key], 0) / foods.length;
+  const known = foods.map(f => f[key]).filter(v => v !== null && v !== undefined);
+  if (known.length === 0) return 0;
+  return known.reduce((sum, v) => sum + v, 0) / known.length;
 }
 
 // BMI = weight (kg) / height (m) squared. Categories from the WHO.
@@ -102,10 +99,22 @@ function dailyCalories({ weightKg, heightCm, age, sex, activity, goal }) {
 
 // Where to find more of a macro, based on the pie charts.
 const SOURCES = {
-  protein: "Fish & Seafood, lean Meat & Poultry or Dairy",
-  carbs: "Fruits, Vegetables or Grains & Breads",
-  fat: "Seeds & Nuts or oils like olive oil",
+  protein: "fish & seafood, chicken or turkey breast, low-fat dairy, eggs or lentils and beans",
+  carbs: "fruit, vegetables, potatoes or whole grains",
+  fat: "nuts and seeds, or oils like olive and rapeseed oil",
 };
+
+// A lower-calorie food from the same group, preferring the same kind of food
+// (same first word, e.g. "Pork belly" -> "Pork fillet").
+function lighterSwap(food, exclude) {
+  const group = FOODS.filter(f => f.category === food.category && f.calories > 0 && !exclude.includes(f.food));
+  const firstWord = food.food.split(/[ ,/]/)[0].toLowerCase();
+  const sameKind = group.filter(f => f.food.toLowerCase().startsWith(firstWord));
+  const options = sameKind.length ? sameKind : group;
+  if (options.length === 0) return null;
+  const lightest = options.reduce((a, b) => (b.calories < a.calories ? b : a));
+  return lightest.calories < food.calories ? lightest : null;
+}
 
 function analyseFavourites(profile) {
   const foods = profile.foods.map(name => FOOD_BY_NAME.get(name)).filter(Boolean);
@@ -128,15 +137,16 @@ function analyseFavourites(profile) {
   // 2. A tip that depends on the user's goal.
   if (foods.length > 0) {
     const highest = foods.reduce((a, b) => (b.calories > a.calories ? b : a));
-    const sameGroup = FOODS.filter(f => f.category === highest.category && !profile.foods.includes(f.food));
-    if (profile.goal === "lose" && sameGroup.length) {
-      const lighter = sameGroup.filter(f => f.calories > 0).reduce((a, b) => (b.calories < a.calories ? b : a));
-      if (lighter.calories < highest.calories) {
+    if (profile.goal === "lose") {
+      const lighter = lighterSwap(highest, profile.foods);
+      if (lighter) {
         tips.push(`Swap idea for losing weight: <b>${escapeHtml(highest.food)}</b> has ${highest.calories} kcal per 100 g. ` +
           `<b>${escapeHtml(lighter.food)}</b>, from the same food group, has only ${lighter.calories} kcal.`);
       }
     } else if (profile.goal === "gain") {
-      const dense = FOODS.filter(f => f.category === "Seeds and Nuts" && !profile.foods.includes(f.food))
+      // Nuts and seeds: calorie-dense, but also full of protein, fibre and healthy fats.
+      const dense = FOODS.filter(f => f.category === "Pulses, nuts & tofu" && f.protein >= 15 && f.fat >= 40 &&
+                                      !profile.foods.includes(f.food))
         .sort((a, b) => b.calories - a.calories)[0];
       if (dense) {
         tips.push(`To gain weight, add calorie-dense foods that are still nutritious, e.g. <b>${escapeHtml(dense.food)}</b> ` +
@@ -149,8 +159,19 @@ function analyseFavourites(profile) {
   const fiber = average(foods, "fiber");
   if (foods.length > 0 && fiber < 1.5) {
     tips.push(`Your favourites are low in fibre (average ${fiber.toFixed(1)} g per 100 g). ` +
-      `Berries, seeds and whole grains are some of the highest in the dataset.`);
+      `Wholemeal bread, oats, beans, lentils, vegetables and berries are good sources.`);
   }
+
+  // 4. Sugar and salt: name the favourites that are "high" by the FSA limits.
+  [["sugar", "sugar", "unsweetened versions"], ["salt", "salt", "fresh instead of cured, salted or processed versions"]]
+    .forEach(([key, word, instead]) => {
+      const high = foods.filter(f => f[key] > HIGH[key]);
+      if (high.length) {
+        tips.push(`${high.length === 1 ? "One of your favourites is" : `${high.length} of your favourites are`} high in ${word} ` +
+          `(more than ${HIGH[key]} g per 100 g): ${high.map(f => `<b>${escapeHtml(f.food)}</b> (${f[key]} g)`).join(", ")}. ` +
+          `Enjoy them in small amounts, or try ${instead}.`);
+      }
+    });
 
   if (tips.length === 0) {
     tips.push("Your favourites are well balanced against the guidelines. Nice!");
@@ -176,6 +197,20 @@ function drawChart(canvasId, config) {
 function setChartHeight(canvasId, rows) {
   // Horizontal bar charts need more height when there are more bars.
   document.getElementById(canvasId).parentElement.style.height = `${60 + rows * 34}px`;
+}
+
+// Chart labels: long food names are shortened, the tooltip shows the full name.
+function shortLabel(name, max = 30) {
+  return name.length > max ? name.slice(0, max - 1).trimEnd() + "…" : name;
+}
+const FULL_NAME_TOOLTIP = { callbacks: { title: items => items[0].chart.$fullNames[items[0].dataIndex] } };
+
+// Labels for a chart of foods: short names on the axis, full names kept for the tooltip.
+function foodLabels(config, names, max = 30) {
+  config.data.labels = names.map(n => shortLabel(n, max));
+  config.plugins = [{ id: "fullNames", beforeInit: chart => { chart.$fullNames = names; } }];
+  config.options.plugins = { ...config.options.plugins, tooltip: FULL_NAME_TOOLTIP };
+  return config;
 }
 
 const BASE_OPTIONS = {

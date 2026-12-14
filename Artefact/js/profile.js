@@ -11,54 +11,79 @@ const errorBox = document.getElementById("form-error");
 const successBox = document.getElementById("form-success");
 
 // ---- Food list ------------------------------------------------------------------
-// The list is built once, grouped by category. Searching only hides/shows rows.
-function buildFoodList() {
-  const categories = [...new Set(FOODS.map(f => f.category))];
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = categoryLabel(category);
-    categorySelect.appendChild(option);
+// There are over 3,000 foods, far too many to show at once. The list only shows
+// the foods that match the search box and the food group, at most MAX_SHOWN of
+// them, grouped by food group. It is rebuilt every time the search changes.
+const MAX_SHOWN = 60;
 
-    const group = document.createElement("div");
-    group.className = "food-group";
-    group.dataset.category = category;
-    const heading = document.createElement("h4");
-    heading.textContent = categoryLabel(category);
-    group.appendChild(heading);
-
-    FOODS.filter(f => f.category === category)
-      .sort((a, b) => a.food.localeCompare(b.food))
-      .forEach(food => {
-        const label = document.createElement("label");
-        label.className = "food-option";
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = food.food;
-        checkbox.addEventListener("change", () => toggleFood(food.food, checkbox.checked));
-        const kcal = document.createElement("span");
-        kcal.className = "kcal";
-        kcal.textContent = `${Math.round(food.calories)} kcal`;
-        label.append(checkbox, " " + food.food, kcal);
-        group.appendChild(label);
-      });
-    optionsBox.appendChild(group);
-  });
+function fillCategories() {
+  CATEGORIES.forEach(c => categorySelect.add(new Option(c, c)));
 }
 
-function filterFoods() {
-  const text = searchBox.value.trim().toLowerCase();
+function matchingFoods() {
+  const words = searchBox.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const category = categorySelect.value;
-  optionsBox.querySelectorAll(".food-group").forEach(group => {
-    const groupMatches = !category || group.dataset.category === category;
-    let visible = 0;
-    group.querySelectorAll(".food-option").forEach(label => {
-      const show = groupMatches && label.textContent.toLowerCase().includes(text);
-      label.hidden = !show;
-      if (show) visible++;
+  if (words.length === 0 && !category) return null; // nothing to search for yet
+  return FOODS
+    .filter(f => (!category || f.category === category) &&
+                 words.every(w => f.food.toLowerCase().includes(w)))
+    // Foods whose name starts with the search come first ("apple" -> "Apple raw" before "Pineapple").
+    .sort((a, b) => {
+      const w = words[0] || "";
+      const aStarts = a.food.toLowerCase().startsWith(w), bStarts = b.food.toLowerCase().startsWith(w);
+      return (bStarts - aStarts) || a.food.length - b.food.length || a.food.localeCompare(b.food);
     });
-    group.hidden = visible === 0;
+}
+
+function message(text) {
+  const p = document.createElement("p");
+  p.className = "hint picker-note";
+  p.textContent = text;
+  return p;
+}
+
+function drawFoodList() {
+  optionsBox.innerHTML = "";
+  const foods = matchingFoods();
+  if (foods === null) {
+    optionsBox.appendChild(message(`Type a food (e.g. "salmon", "oat", "cheese") or choose a food group to see the foods. ` +
+      `There are ${FOODS.length.toLocaleString("en-IE")} to choose from.`));
+    return;
+  }
+  if (foods.length === 0) {
+    optionsBox.appendChild(message("No foods match. Try a shorter word, or another food group."));
+    return;
+  }
+  const shown = foods.slice(0, MAX_SHOWN);
+  // Groups appear in the order of their best match, so "apple" shows Fruit before Cakes.
+  [...new Set(shown.map(f => f.category))].forEach(category => {
+    const inGroup = shown.filter(f => f.category === category);
+    const group = document.createElement("div");
+    group.className = "food-group";
+    const heading = document.createElement("h4");
+    heading.textContent = category;
+    group.appendChild(heading);
+    inGroup.forEach(food => {
+      const label = document.createElement("label");
+      label.className = "food-option";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = food.food;
+      checkbox.checked = chosen.has(food.food);
+      checkbox.disabled = !checkbox.checked && chosen.size >= MAX_FOODS;
+      checkbox.addEventListener("change", () => toggleFood(food.food, checkbox.checked));
+      const kcal = document.createElement("span");
+      kcal.className = "kcal";
+      kcal.textContent = `${Math.round(food.calories)} kcal`;
+      label.append(checkbox, " " + food.food, kcal);
+      group.appendChild(label);
+    });
+    optionsBox.appendChild(group);
   });
+  if (foods.length > MAX_SHOWN) {
+    optionsBox.appendChild(message(`Showing ${MAX_SHOWN} of ${foods.length.toLocaleString("en-IE")} matching foods. ` +
+      "Type more of the name to narrow the list."));
+  }
 }
 
 function toggleFood(name, isChecked) {
@@ -83,7 +108,7 @@ function updateChosen() {
   const chips = document.getElementById("chosen");
   chips.innerHTML = "";
   if (chosen.size === 0) {
-    chips.innerHTML = '<span class="hint">No foods chosen yet. Tick up to 10 below.</span>';
+    chips.innerHTML = '<span class="hint">No foods chosen yet. Search below and tick up to 10.</span>';
   }
   chosen.forEach(name => {
     const chip = document.createElement("button");
@@ -112,6 +137,11 @@ async function loadExisting(username) {
     if (goal) goal.checked = true;
     chosen.clear();
     profile.foods.filter(f => FOOD_BY_NAME.has(f)).forEach(f => chosen.add(f));
+    const gone = profile.foods.length - chosen.size;
+    if (gone > 0) {
+      hint.textContent += ` ${gone} of your saved foods came from the old food list and ${gone === 1 ? "isn't" : "aren't"} ` +
+        "available any more. Search for them again below.";
+    }
     updateChosen();
   } catch (e) {
     hint.textContent = "Couldn't check that username right now.";
@@ -153,10 +183,11 @@ document.getElementById("food-form").addEventListener("submit", async event => {
 });
 
 // ---- Start --------------------------------------------------------------------------
-buildFoodList();
+fillCategories();
+drawFoodList();
 updateChosen();
-searchBox.addEventListener("input", filterFoods);
-categorySelect.addEventListener("change", filterFoods);
+searchBox.addEventListener("input", drawFoodList);
+categorySelect.addEventListener("change", drawFoodList);
 
 const usernameInput = document.getElementById("username");
 usernameInput.addEventListener("change", () => loadExisting(usernameInput.value.trim()));

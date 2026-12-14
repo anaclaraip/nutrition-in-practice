@@ -1,3 +1,4 @@
 pandas
 pygal
 flask
+openpyxl

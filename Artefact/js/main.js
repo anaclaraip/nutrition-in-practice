@@ -80,16 +80,16 @@ function showProfile(profile) {
     ${energyBarHtml(s)}
     <h4>Tips for you</h4>
     <ul class="tips">${result.tips.map(t => `<li>${t}</li>`).join("")}</ul>
-    ${result.missing ? `<p class="small">${result.missing} of your foods are no longer in the cleaned dataset.
-      <a href="myProfile.html?user=${encodeURIComponent(profile.username)}">Update your profile</a>.</p>` : ""}
+    ${result.missing ? `<p class="small">${result.missing} of your saved foods ${result.missing === 1 ? "isn't" : "aren't"} in the
+      food list any more (the site now uses the German Nutrient Database instead of the old Kaggle dataset).
+      <a href="myProfile.html?user=${encodeURIComponent(profile.username)}">Choose them again in your profile</a>.</p>` : ""}
     <p class="small"><a href="myProfile.html?user=${encodeURIComponent(profile.username)}">Edit my profile</a></p>`;
 
   const foods = result.foods;
   setChartHeight("my-chart", foods.length);
-  const drawn = drawChart("my-chart", {
+  const drawn = drawChart("my-chart", foodLabels({
     type: "bar",
     data: {
-      labels: foods.map(f => f.food),
       datasets: [
         { label: "Protein", data: foods.map(f => f.protein), backgroundColor: MACRO_COLOURS.protein },
         { label: "Carbs", data: foods.map(f => f.carbs), backgroundColor: MACRO_COLOURS.carbs },
@@ -101,7 +101,7 @@ function showProfile(profile) {
       plugins: { legend: { display: true, position: "bottom" } },
       scales: { x: { stacked: true, beginAtZero: true, max: 100 }, y: { stacked: true } },
     },
-  });
+  }, foods.map(f => f.food), 20)); // the sidebar is narrow
   if (!drawn) {
     // Chart.js couldn't load (e.g. no internet): show a simple list instead.
     document.getElementById("my-chart-box").remove();
@@ -141,21 +141,20 @@ async function showAllFavourites() {
     caption.textContent = "The ranking couldn't be loaded.";
     return;
   }
-  if (data.users === 0) {
+  if (data.users === 0 || data.top.length === 0) {
     caption.innerHTML = 'No one has saved their favourites yet. <a href="myProfile.html">Be the first!</a>';
     document.getElementById("all-chart-box").remove();
     return;
   }
   caption.textContent = `Top ${data.top.length} foods chosen by ${data.users} user${data.users === 1 ? "" : "s"}:`;
   setChartHeight("all-chart", data.top.length);
-  const drawn = drawChart("all-chart", {
+  const drawn = drawChart("all-chart", foodLabels({
     type: "bar",
     data: {
-      labels: data.top.map(t => t.food),
       datasets: [{ label: "Votes", data: data.top.map(t => t.votes), backgroundColor: "#c33c3c" }],
     },
     options: { ...BASE_OPTIONS, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } },
-  });
+  }, data.top.map(t => t.food), 20));
   if (!drawn) {
     document.getElementById("all-chart-box").remove();
     document.getElementById("all-list").innerHTML = data.top
