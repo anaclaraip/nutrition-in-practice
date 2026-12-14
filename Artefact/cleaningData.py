@@ -1,172 +1,197 @@
-#This python file "cleaningData" is used to clean the Food Macro Nutrients data I found on Kaggle.
-#The data set contained fields I did not need and other fields with wrongly formatted data.
-#The input of this code is a csv file and the output is a cleaned csv file.
-#I learned the data structures and functions used throughout the code via -
-# the pandas' "User Guide" documentation whenever I faced a new problem while developing the code.
-#I had also already previously learned some of the functions from a previous ALT 2 project -
-# and the guiding doc my teacher provided us with back in 5th year.
+"""
+cleaningData.py - cleans the Kaggle "nutrients_csvfile.csv" dataset.
 
-#Imported the Pandas library to manipulate the data in my csv file.
-#Used the alias "as" to make it shorter: pd.
+Input : nutrients_csvfile.csv   (raw Kaggle data, one row per food *portion*)
+Output: nutrients_cleaned.csv   (one row per food, every value per 100 g)
+        foods.json              (the same data for the website's JavaScript)
+        js/data.js              (foods + row counts of each step, for the website)
+
+Steps (each one is numbered below):
+  1. Read the file, treating "1,419"-style numbers as numbers.
+  2. Give unclear names (e.g. "uncreamed", "Fresh, raw") their full name.
+  3. Fix individual wrong values and categories.
+  4. Remove duplicate foods and rows with missing values.
+  5. Convert text values ("t" = trace) to numbers.
+  6. Convert every value to "per 100 g".
+  7. Validate: drop rows whose numbers are physically impossible.
+  8. Save the CSV, the JSON for the website and the cleaning report.
+"""
+import json
 import pandas as pd
 
-#Pandas' "read_csv" function reads a csv file and returns a DataFrame, which is a dictionary of lists.
-#Data frames are used to read two dimensional datas or tabular data, such as a csv file.
-df = pd.read_csv('nutrients_csvfile.csv')
-
-#Throughout development I ran the python print function to accompany the changes my code would affect on the DataFrame
-#Printed the entire table by passing it as a parameter to print, but the Shell of Thonny limits the
-##amount of lines and columns that can be displayed.
-print(df)
-
-#Function "shape" shows us how many rows (x) and columns (y) are in my data set (x, y).
-print("Shape of dataset:", df.shape)
-
-#Function "info" displays the information about the data set and the data types (class, RangeIndex (y values),
-##Data Columns (x values), memory usage).
-print(df.info())
-
-#Function "isnull" with "sum" counts how many zeros (null values) are in each collumn.
-print(df.isnull().sum())
-
-#Function "describe" shows a summary of the statistics: count, unique (number of values), top (most frequent value) and
-##frequency of the most frequent top value.
-#Repeated it multiple times in my code as this is useful to inspect how the data changes throughout
-##the code and check if it's working properly.
-print(df.describe())
-
-#The "drop" function is used to get rid of/ delete whatever you write next. There are many variations
-#of this that I used throughout the code but each does slightly different thing.
-#Several DataFrame functions have a default "inplace=False" parameter.
-#"inplace = false" means it does not change the original variable "df", instead returns another DataFrame.
-#Therefore I specified inplace=True so that it changes "df" instead of -
-# needing to put into a new DataFrame variable, such as "df_no_measure"
-# of type DataFrame, making it so that I only need 1 DataFrame variable throughout the code.
-
-#This line code removes the "Measure" column entirely.
-#I did this because I thought the measure column was useless as it's not as accurate as making all
-# macros equivalent to 100g of food.
-df.drop(columns=["Measure"], inplace=True)
-
-print(df.describe())
-
-#Drop_duplicates removes duplicate values (in the food column only since the numbers can be repeated
-##without interfeering with each other). E.g.: Butter shows up 3 times which is not necessary.
-df.drop_duplicates(subset=["Food"], inplace=True)
-
-#We can check if the code above worked by calling this function again.
-#Since the count and unique values on the Food column are equal, as opposed to the previous time this
-##was called, we know that the duplicate foods were efficiently removed.
-print(df.describe())
-
-#Removes food with empty values for any of the columns.
-df.dropna(inplace=True)
-
-#Since output changed since last time, code worked.
-print(df.describe())
-
-# We use function loc to find all columns for a specific value (food "Milk skim "in this case, which is in index "1")
-#This helps me to troubleshoot functions that I develop or use to see what my next step should be.
-print(df.loc[1])
-
-#Replaced all values of t with 0 as they mean very close to 0 according to the Kaggle site I got my
-##data set from.
-#To_replace tells the code what we're replacing, value tells what it should replace it with and
-##inplace=true makes the code perform operation inplace and return None.
-df.replace(to_replace='t', value=0, inplace=True)
-
-#Noiced there was also a lot of "a"'s and "/"'s in my code so I let them equal to 0 as that could be
-##a problem when generating things such as graphs.
-df.replace(to_replace='a', value=0, inplace=True)
-df.replace(to_replace='/', value=' ', inplace=True)
-
-#Calculated the mean value as I found one range in my data set: for Artichoes, it has a "8-44" range.
-#Also, there was a negative -1 value for French fries, which I replaced for 1.
-#There were likely ways I could have done this all through code instead of spotting the errors and
-##cleaning them but due to the time restrains I decided to follow with what I already knew worked.
-df.replace(to_replace='8-44', value='26', inplace=True)
-df.replace(to_replace='-1', value='1', inplace=True)
+NUMERIC = ["Grams", "Calories", "Protein", "Fat", "Sat.Fat", "Fiber", "Carbs"]
+MACROS = ["Calories", "Protein", "Fat", "Sat.Fat", "Fiber", "Carbs"]
+report = []  # (step description, rows left) - shown on the website
 
 
-#Replaced the Vegatables and Fruits values in the "category" collumn with letter ranges all into 1
-##category each (also to facilitate with the vizualizations later on).
-df.replace(to_replace='Vegetables A-E', value='Vegetables', inplace=True)
-df.replace(to_replace='Vegetables F-P', value='Vegetables', inplace=True)
-df.replace(to_replace='Vegetables R-Z', value='Vegetables', inplace=True)
-
-df.replace(to_replace='Fruits A-F', value='Fruits', inplace=True)
-df.replace(to_replace='Fruits G-P', value='Fruits', inplace=True)
-df.replace(to_replace='Fruits R-Z', value='Fruits', inplace=True)
-
-#I kept calling the following to check if my code was working but I no longer need them so I set
-##them as comments:
-    #print(df.loc[1])
-    #print(df.loc[2])
-    #print(df)
-    #print(df.loc[105])
-    #print(df.loc[105])
-    #print(df.loc[141])
-    #print(df.loc[141])
+def log(step, df):
+    report.append({"step": step, "rows": int(len(df))})
+    print(f"{step:<60} rows: {len(df)}")
 
 
-#Transformed all numeric columns to actual numeric instead of string in order to be able to perform
-##the next step of the code.
-df['Grams'] = pd.to_numeric(df['Grams'], errors='coerce')
-df['Calories'] = pd.to_numeric(df['Calories'], errors='coerce')
-df['Protein'] = pd.to_numeric(df['Protein'], errors='coerce')
-df['Sat.Fat'] = pd.to_numeric(df['Sat.Fat'], errors='coerce')
-df['Fat'] = pd.to_numeric(df['Fat'], errors='coerce')
-df['Carbs'] = pd.to_numeric(df['Carbs'], errors='coerce')
-df['Fiber'] = pd.to_numeric(df['Fiber'], errors='coerce')
+# 1. Read the data ------------------------------------------------------------
+# thousands="," turns "1,419" into 1419. Without it, those rows become text and
+# were previously lost (e.g. "Fortified milk").
+df = pd.read_csv("nutrients_csvfile.csv", thousands=",", encoding="utf-8",
+                 encoding_errors="replace")
+log("Raw Kaggle dataset", df)
 
-print(df.loc[0])
+# The "Measure" column (e.g. "1 cup") is not needed because everything is
+# converted to per 100 g using the "Grams" column.
+df = df.drop(columns=["Measure"])
 
-#Recalculated the macros to be equivalent to 100 gram of food using DataFrame apply function to
-##perform cross multiplication of each Macro according to the reference value of Grams.
-#lambda row means that we create the function within the apply call instead of having to create a
-##new function and call it here.
-#axis = 1 means that we are calculating values for a column and not for a row.
-#In addition I used the round function to simplify the result with only 1 decimal place isntead of
-##the default of 6 and make it look cleaner.
-df['Calories'] = df.apply(lambda row: round(row['Calories'] * 100 / row['Grams'], 1), axis=1)
-df['Protein'] = df.apply(lambda row: round(row['Protein'] * 100 / row['Grams'], 1), axis=1)
-df['Sat.Fat'] = df.apply(lambda row: round(row['Sat.Fat'] * 100 / row['Grams'], 1), axis=1)
-df['Fat'] = df.apply(lambda row: round(row['Fat'] * 100 / row['Grams'], 1), axis=1)
-df['Carbs'] = df.apply(lambda row: round(row['Carbs'] * 100 / row['Grams'], 1), axis=1)
-df['Fiber'] = df.apply(lambda row: round(row['Fiber'] * 100 / row['Grams'], 1), axis=1)
+# 2. Fix unclear names ---------------------------------------------------------
+# In the original source, many rows are sub-items of the row above them, e.g.
+# "Powdered milk" followed by "skim, instant". On their own those names make no
+# sense (and two different foods were both called "Fresh, raw"), so each one is
+# given its full name. Keys are the row numbers in the raw file.
+RENAMES = {
+    3: "Evaporated milk, undiluted", 6: "Powdered milk, skim, instant",
+    7: "Powdered milk, skim, non-instant", 9: "Milkshake (with ice cream)",
+    11: "Cocoa, made with skim milk", 12: "Cornstarch pudding",
+    16: "Cream, half-and-half", 17: "Cream, whipping",
+    18: "Cottage cheese, creamed", 19: "Cottage cheese, uncreamed",
+    21: "Cheddar, grated", 26: "Eggs, raw", 27: "Eggs, scrambled or fried",
+    28: "Egg yolks", 46: "Ground beef, lean",
+    49: "Steak, lean (round)", 51: "Corned beef hash, canned",
+    52: "Dried beef", 54: "Beef stew", 55: "Chicken, broiled",
+    56: "Fried chicken (breast or leg and thigh)", 60: "Lamb chop, broiled",
+    61: "Lamb leg, roasted", 62: "Lamb shoulder, braised", 63: "Pork chop",
+    64: "Ham, pan-broiled", 65: "Ham, luncheon meat", 71: "Veal roast",
+    93: "Green beans", 94: "Lima beans", 95: "Lima beans, dry, cooked",
+    96: "Navy beans, baked with pork", 97: "Red kidney beans",
+    104: "Cabbage, steamed", 106: "Carrots, raw, grated",
+    107: "Carrot strips, raw", 110: "Celery stalk, raw",
+    111: "Chard, steamed", 114: "Corn, cooked or canned",
+    115: "Cucumbers", 124: "Lettuce, iceberg", 125: "Mushrooms, canned",
+    129: "Spring onions, raw", 133: "Peas, fresh, steamed",
+    134: "Peas, frozen", 135: "Split peas, cooked", 136: "Peas, canned, heated",
+    137: "Peppers, canned", 138: "Peppers, raw, green, sweet",
+    139: "Peppers stuffed with beef and crumbs", 140: "Potatoes, baked",
+    141: "French fries", 142: "Mashed potatoes (with milk and butter)",
+    143: "Potatoes, pan-fried", 144: "Scalloped potatoes with cheese",
+    145: "Potatoes, steamed", 151: "Squash, summer",
+    152: "Squash, winter, mashed", 154: "Sweet potatoes, candied",
+    156: "Tomatoes, raw", 161: "Watercress, raw", 162: "Apple juice, canned",
+    164: "Apples, raw", 165: "Apples, stewed or canned",
+    166: "Apricots, canned", 167: "Apricots, dried", 168: "Apricots, fresh",
+    169: "Apricot nectar", 176: "Cherries, fresh, raw",
+    177: "Cranberry sauce, sweetened", 179: "Figs, dried",
+    180: "Figs, fresh, raw", 181: "Figs, canned with syrup",
+    184: "Grapefruit, fresh", 187: "Grapes, European (Muscat, Tokay)",
+    190: "Lemonade concentrate, frozen", 191: "Limeade concentrate, frozen",
+    192: "Olives, large green", 193: "Olives, ripe", 194: "Oranges",
+    196: "Orange juice, frozen concentrate", 199: "Peaches, fresh, raw",
+    201: "Pears, raw", 204: "Pineapple, crushed", 205: "Pineapple, raw, diced",
+    208: "Plums, raw", 213: "Raspberries, raw, red",
+    214: "Rhubarb, sweetened", 216: "Strawberries, raw",
+    221: "Bread, cracked wheat", 222: "Rye bread",
+    225: "Whole-wheat bread", 226: "Corn bread", 228: "Corn grits, cooked",
+    231: "Soda crackers", 234: "Wheat flour, all-purpose",
+    235: "Wheat flour, whole", 237: "Macaroni, baked with cheese",
+    241: "Pancakes", 242: "Wheat pancakes", 243: "Pizza",
+    244: "Popcorn, salted", 246: "Puffed wheat, presweetened",
+    247: "Rice (uncooked)", 248: "Rice, converted (uncooked)",
+    249: "Rice, white (uncooked)", 253: "Rolls, refined flour",
+    254: "Rolls, whole-wheat", 256: "Spaghetti with tomatoes and cheese",
+    261: "Wheat-germ cereal, toasted", 262: "Wheat meal cereal, unrefined",
+    267: "Chicken soup", 270: "Noodle soup", 273: "Vegetable soup",
+    281: "Plain cake, no icing", 295: "Jams and preserves",
+    299: "Apple pie", 301: "Custard pie", 302: "Lemon meringue pie",
+    303: "Mince pie", 305: "Sugar, granulated", 
+    307: "Brown sugar, dark", 309: "Table syrup blends",
+    312: "Almonds, roasted and salted", 315: "Coconut, sweetened",
+    325: "Wine, dessert", 326: "Wine, table (12.2% alcohol)",
+    327: "Carbonated drinks, artificially sweetened",
+}
+for row, name in RENAMES.items():
+    df.loc[row, "Food"] = name
+df["Food"] = df["Food"].str.strip()
 
-#Dropped the Grams column as it would be useless now as all its values would be = 100.
-df.drop(columns=["Grams"], inplace=True)
+# 3. Fix individual values -----------------------------------------------------
+# Changed only in the column where the problem is (the old version replaced the
+# value everywhere in the table).
+df.loc[df["Calories"] == "8-44", "Calories"] = "26"   # Artichoke: a range -> its middle
+df.loc[df["Protein"] == "-1", "Protein"] = "1"        # French fries: negative protein
+df.loc[161, "Category"] = "Vegetables A-E"            # Watercress is not a fruit
 
-#Since the print(df) doesn't show the entire file in the Thonny Shell and I didn't find a way for it to do so, I kept
-##checking my updated file to know what my next step would be.
-#Since the index of the file is different than the index the code deals with (I couldn't figure out
-##exactly why), I used the code below to find the index of a specific value in the "Food" column and
-###then use the value printed to drop the collumns that I found didn't serve the system.
+# Merge "Vegetables A-E", "Vegetables F-P"... into one category each.
+df["Category"] = df["Category"].str.replace(r"^(Vegetables|Fruits) [A-Z]-[A-Z]$",
+                                            r"\1", regex=True)
 
-    #index_number = df[df["Food"] == "Bran flakes"].index
-    #index_number = df[df["Food"] == "White, 20 slices, or"].index
-    #print(index_number)  # Outputs the index number(s)
+# 4. Duplicates and missing values ------------------------------------------
+# Rows that are clearly broken in the source: their values count up 112, 113,
+# 114... (placeholder numbers), or a whole loaf is listed with impossible fibre.
+#  297 Molasses: 8 g of fibre in 20 g of syrup is impossible.
+KNOWN_BAD = [30, 31, 82, 223, 224, 297]
+df = df.drop(index=KNOWN_BAD)
+log("Removed placeholder / broken rows", df)
 
-#For example, I noticed the foods "Fortified Milk", "White, 20 slices, or" and "Whole-wheat" had
-##empty or simply wrong values and I wasn't able to figure out the reason behind the empty cells,
-###therefore I thought it was more practical to simply remove the 4 rows for now as they likely won't
-####be that significant. Most of the indexes below were close to the original ones in the file so I
-#####didn't need the previous code for all of them.
-#The index number specifies exactly which row I wish to be removed.
-df.drop(index=[4], inplace=True)
-df.drop(index=[82], inplace=True)
-df.drop(index=[220], inplace=True)
-df.drop(index=[223], inplace=True)
-df.drop(index=[224], inplace=True)
-df.drop(index=[297], inplace=True)
+# Same food as another row, only in a different portion size
+# (35 Margarine pat, 306 Sugar 3 teaspoons), plus rows with an identical name.
+df = df.drop(index=[35, 306])
+df = df.drop_duplicates(subset=["Food"])
+log("Removed duplicate foods", df)
 
-print(df.loc[0])
+df = df.dropna()
+log("Removed rows with missing values", df)
 
-#The data cleaning is completed. The code below saves the updated/ cleaned DataFrame to a new CSV
-##file, index=false means I'm not exporting the index/ doesn't take into account the numbers on the
-###left.
+# 5. Text -> numbers --------------------------------------------------------
+# "t" (and the typo "t'") means "trace", i.e. almost 0. "a" is also used once.
+for col in NUMERIC:
+    df[col] = df[col].astype(str).str.strip().replace({"t": "0", "t'": "0", "a": "0"})
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+df = df.dropna()
+log("Converted text values (t = trace) to numbers", df)
+
+# 6. Per 100 g ----------------------------------------------------------------
+# Portions in the raw data are all different sizes (1 cup, 1 slice, 3 oz...),
+# so every value is converted to the amount in 100 g of the food.
+df = df[df["Grams"] > 0]
+for col in MACROS:
+    df[col] = (df[col] * 100 / df["Grams"]).round(1)
+df = df.drop(columns=["Grams"])
+log("Converted all values to per 100 g", df)
+
+# 7. Validation -------------------------------------------------------------
+# A row is impossible if:
+#  - saturated fat is more than total fat (it is a part of fat)
+#  - fibre is more than total carbs (it is a part of carbs)
+#  - protein + fat + carbs is more than 100 g in 100 g of food (+5 g for rounding)
+#  - the calories don't match the macros. Protein and carbs have 4 kcal/g and
+#    fat 9 kcal/g, so the calories can be estimated. Alcohol (7 kcal/g) is not
+#    in the dataset, so drinks are not checked.
+estimated = 4 * df["Protein"] + 4 * df["Carbs"] + 9 * df["Fat"]
+is_drink = df["Category"].str.startswith("Drinks")
+problems = (
+    (df["Sat.Fat"] > df["Fat"] + 0.5)
+    | (df["Fiber"] > df["Carbs"] + 0.5)
+    | (df["Protein"] + df["Fat"] + df["Carbs"] > 105)
+    | (~is_drink & ((df["Calories"] - estimated).abs() > (0.4 * df["Calories"]).clip(lower=40)))
+)
+print("\nRows removed by validation:")
+print(df[problems][["Food"] + MACROS].to_string())
+df = df[~problems]
+log("Removed rows with impossible values (validation)", df)
+
+# 8. Save -----------------------------------------------------------------------
 df.to_csv("nutrients_cleaned.csv", index=False)
 
-#Final print of the DF to check if the final product is okay to use.
-print (df)
+foods = [
+    {"food": r["Food"], "category": r["Category"], "calories": r["Calories"],
+     "protein": r["Protein"], "fat": r["Fat"], "satFat": r["Sat.Fat"],
+     "fiber": r["Fiber"], "carbs": r["Carbs"]}
+    for _, r in df.iterrows()
+]
+with open("foods.json", "w", encoding="utf-8") as f:
+    json.dump(foods, f, ensure_ascii=False, indent=1)
+
+# The website also gets the data as a JavaScript file. Browsers block fetch()
+# on pages opened straight from a folder (file://), but a <script> tag still
+# works, so the site works with or without the Python server.
+with open("js/data.js", "w", encoding="utf-8") as f:
+    f.write("// Generated by cleaningData.py - do not edit by hand.\n")
+    f.write("const FOODS = " + json.dumps(foods, ensure_ascii=False) + ";\n")
+    f.write("const CLEANING_REPORT = " + json.dumps(report) + ";\n")
+
+print(f"\nSaved {len(df)} foods to nutrients_cleaned.csv, foods.json and js/data.js")

@@ -1,0 +1,110 @@
+{
+ "Dairy products": {
+  "file": "charts/pie_dairy_products.svg",
+  "foods": 27,
+  "shares": {
+   "Protein": 23.5,
+   "Carbs": 19.2,
+   "Fat": 57.2
+  }
+ },
+ "Fats, Oils, Shortenings": {
+  "file": "charts/pie_fats_oils_shortenings.svg",
+  "foods": 11,
+  "shares": {
+   "Protein": 0.9,
+   "Carbs": 1.0,
+   "Fat": 98.1
+  }
+ },
+ "Meat, Poultry": {
+  "file": "charts/pie_meat_poultry.svg",
+  "foods": 27,
+  "shares": {
+   "Protein": 30.9,
+   "Carbs": 1.8,
+   "Fat": 67.3
+  }
+ },
+ "Fish, Seafood": {
+  "file": "charts/pie_fish_seafood.svg",
+  "foods": 17,
+  "shares": {
+   "Protein": 58.4,
+   "Carbs": 2.7,
+   "Fat": 39.0
+  }
+ },
+ "Vegetables": {
+  "file": "charts/pie_vegetables.svg",
+  "foods": 68,
+  "shares": {
+   "Protein": 15.5,
+   "Carbs": 65.2,
+   "Fat": 19.3
+  }
+ },
+ "Fruits": {
+  "file": "charts/pie_fruits.svg",
+  "foods": 55,
+  "shares": {
+   "Protein": 3.2,
+   "Carbs": 89.7,
+   "Fat": 7.1
+  }
+ },
+ "Breads, cereals, fastfood,grains": {
+  "file": "charts/pie_breads_cereals_fastfood_grains.svg",
+  "foods": 38,
+  "shares": {
+   "Protein": 13.1,
+   "Carbs": 70.9,
+   "Fat": 16.0
+  }
+ },
+ "Soups": {
+  "file": "charts/pie_soups.svg",
+  "foods": 9,
+  "shares": {
+   "Protein": 18.9,
+   "Carbs": 50.3,
+   "Fat": 30.8
+  }
+ },
+ "Desserts, sweets": {
+  "file": "charts/pie_desserts_sweets.svg",
+  "foods": 26,
+  "shares": {
+   "Protein": 4.5,
+   "Carbs": 72.7,
+   "Fat": 22.8
+  }
+ },
+ "Jams, Jellies": {
+  "file": "charts/pie_jams_jellies.svg",
+  "foods": 7,
+  "shares": {
+   "Protein": 0.0,
+   "Carbs": 100.0,
+   "Fat": 0.0
+  }
+ },
+ "Seeds and Nuts": {
+  "file": "charts/pie_seeds_and_nuts.svg",
+  "foods": 12,
+  "shares": {
+   "Protein": 11.1,
+   "Carbs": 13.1,
+   "Fat": 75.8
+  }
+ },
+ "Drinks,Alcohol, Beverages": {
+  "file": "charts/pie_drinks_alcohol_beverages.svg",
+  "foods": 12,
+  "shares": {
+   "Protein": 0.0,
+   "Carbs": 100.0,
+   "Fat": 0.0
+  }
+ }
+}

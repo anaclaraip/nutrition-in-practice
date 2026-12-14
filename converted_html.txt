@@ -1,0 +1,129 @@
+Project Report
+ Click on the below sections on the nav bar to take you to the section you want.
+ Meeting The Brief
+ Investigation
+ Plan and Design
+ Create
+ Evaluation
+ References and Summary
+ Meeting The Brief
+ In this section of my report, I will briefly explain how my project meets both the basic and advanced requirements of the brief, also with assistance from the video demonstration above which shows project works in practice.. My artefact is a data analysis program that takes my csv dataset, processes it, and creates visual graphs. Through research, I ensured that my project followed the correct steps for data collection, cleaning, analysis, and visualization.
+ My project meets all of the basic requirements of the brief as it successfully processes and analyzes data from the Kaggle on the nutrients dataset. The programs can import data, clean it, and also generate different types of graphs, such as bar charts and pie charts. In the video, I demonstrate how a user can load the dataset, clean the data, and create visualizations with the program. This shows that my artefact works just as intended.
+ When meeting the advanced requirements of the brief, I added the interactive features that allows users to filter data and customize all their graphs. The program’s profile section shows use of javascript for the storing of the user information as well as their “username” and “daily calories” input part, although the end result is not really as I expected. Data from user’s stored in “userData” in the Artefact folder. In the video I show the data interactions, the form/ poll with 3 different data types and with Js, some aspects of gathered data displayed in the system (user’s voting on favourite foods) as well as recommendations regarding the data.
+ I believe my project meets both the basic and advanced requirements of the brief by successfully analyzing and visualizing the data. The video demonstration is also clearly displaying how the artefact functions and meets the necessary criteria. The project not only fulfills the brief but also provides users with interactive features for better data analysis as well as general information and recommendations as extras. This ensures that my artefact is both functional and engaging and meets the brief!
+ Investigation:
+ Found the “Food Nutrition Analysis+EDA 📊” dataset by “Niharika Pandit” on Kaggle on the theme of Nutrition which I’m very interested in. I personally use the Calorie Counter App Yazio to document everything I eat as it helps to achieve my fitness goals and keep track of my eating habits. These two together sparked the thought of making my LCCS CourseWork Project on a “nutritional approach to reach your health goals” as it could be interesting and innovative. 
+ Afterwards, I explored certain features of the Yazio app and took note of which ones could be nice to include in my project. Some of them included:
+ The remaining daily calories display 
+ Streaks to encourage consistency 
+ Summary of information on each meal logged in and a rating on how the foods are, giving it a warning and explanation on the food’s healthiness
+ A weight progress bar showing you how far you are from reaching your weight goal:
+ Another popular app with a similar functionality is My Fitness Pal which I don’t personally use as, apart from it requiring you to be 18 to sign up, I also dislike its overall interface. To assist the investigation section of my project, I took screenshots of its features until it asked for my age:
+ Asks user’s health goals
+ Personalised questions based on user’s previous input
+ Asks activity level to calculate user's calorie consumption
+ Minimum age is set as 18:
+ Another important aspect to consider when one has a fitness goal is their Body Max Index which gives you an estimated recommendation on the amount of calories you should consume according to your weight, height, age and gender as well as your energy consumption based on exercise. This is significant and will be placed on my artefact as, in order for the information displayed on the website to actually be put to practice and assist the users in achieving their goals, without the proper knowledge on your caloric needs you’ll likely not get where you desire. 
+ After my investigation, I had a base of features I wanted to perform and include in my system which could be achieved with my chosen dataset and some other external tools such as the WHO and the HSE websites for information and study of the topic.
+ Plan And Design:
+ My objective for this project is to effectively provide users with a better understanding of general nutrition, aspects like macronutrients and food groups for example, through the use of data analytics which generate visualisations also supported with reliable information from the internet on the subject, with the aim of giving us a basic guide on how that can help us to achieve our Health Goals.
+ My project will meet the brief’s requirements by demonstrating how my dataset can be processed and visualized effectively through inputting my code in Python IDE Thonny and using the libraries Pandas and Pygal for cleaning and generating graphs. I’ll also use Open Office to observe my data if needed as the Thonny shell doesn't display the entire dataset/frame. I’ll make two different types of graphs: bar charts to represent the top 10 foods with the highest amount of each macro and also pie charts to represent the quantities of each macro in each category using the cleaned data file that was generated, ensuring that my project follows the steps of data analysis, visualization and interactivity.
+ Another significant part of the project is the display of information and recommendations on the Artefact website. I plan on including a reliable explanation for every section of my artefact, such as the macros and BMI&calories, based on reliable sources on the internet whilst explaining how they relate to the visualisations. I’ll also add recommendation steps, such as more of certain foods or food groups depending on their goal (eg: more carbs, protein and calories when focusing on gaining (muscle) weight) based on the data as well as research.
+ My system will also store the user’s chosen username (letters or numbers), amount of calories (numbers from 800 to 10000), and display a personalised list of their 10 favourite foods (from the data set) which they can input by clicking the MyProfile section. Afterwards, the collected information will be stored in a file and displayed in a box OR graph on the Favourite’s Section on the Artefact’s homepage after they insert their username, completing the advanced requirements in the brief. This will be developed with the assistance of Javascript language, Json file (foods.json) to extract food names, HTML and CSS. This favourite section can be edited any time by the user.
+ For testing and word count tables and the pseudocode, I’ll useGoogle Docs. For the report, I’m making a website that looks similar to a notebook, as if I’m writing my progress on a copy or diary for styling.
+ Create Section:
+ OBS: Although we had 12 weeks to complete this project, in reality, I only had 9 weeks to work on this as during 2 weeks I had my mocks and during the other week I got sick and was not in school, therefore had no teacher supervision in order to work on this.
+ Project Diary:
+ Weeks 1&2 (02/12/24 - 09/12/24):
+ Thoroughly reading and understanding the Brief and highlighting the key elements for a successful project. 
+ Made a checklist for the basic and advanced requirements of the project and one for the report:
+ Briefly researched different possible themes for my project by exploring different interactive systems (Spotify, Netflix, Etc) and chose Music as my theme.
+ Explored publicly available datasets in Kaggle but wasn’t satisfied with the information found and no good ideas came in mind.
+ Attempted finding a dataset for Spotify Charts but wasn’t able to find an official public dataset, making me give up on that theme.
+ Week 3 (16/12/24):
+ Found a suitable dataset on the Kaggle website on the theme of Nutrition. Decided to do my project on that as it’s an area of both social importance and interest of mine. 
+ Started brainstorming ideas and began the Investigation and Plan and Design sections of my report.
+ Found the pandas user guide website where I got most of the methods from when cleaning my data.
+ Downloaded the Dataset “nutrients_csvfile” from the Kaggle website, then created my python file “cleaningData.py” and imported the library Pandas to clean and manipulate the data:
+ Began cleaning my data with Pandas by reading the csv file into a dataframe which is a dictionary of lists used to deal with tabular or two dimensional data. 
+ Weeks 4(06/01/25):
+ Worked more on the the Investigation and the Plan&Design sections of my report by doing deeper research on existing systems on the theme of Nutrition.
+ Took down some notes, set out how I wanted my project to look/ work and how it was going to meet the brief.
+ Analysed my dataset, took note of what I wanted to clean in it and researched how I would be able to do it.
+ Week 5&6(13/01/25 - 20/01/25):
+ Ensured to keep commenting throughout my cleaningData python code as I learned the methods to make it easier for me in case I needed similar code in the future. 
+ Evidence of cleaning my data as well as my learning process is included throughout all of my code in “cleaningData.py” as comments. Images displaying this are shown below:
+  cleaning data 1/7
+  cleaning data 2/7
+  cleaning data 3/7
+  cleaning data 4/7
+  cleaning data 5/7
+  cleaning data 6/7
+  cleaning data 7/7
+ Reflected on my choice of dataset in my Evaluation as it took longer than expected to figure out the proper cleaning for each part desired which led me to take shortcuts specified throughout the code above.
+ Data was cleaned successfully and a new Csv file called “nutrients_cleaned.csv” was generated!!!
+ Week 7(27/01/25):
+ Created a new Python file called “graphs”, installed pygal in Thonny and imported it to my code in order to start on my algorithms.
+ Algorithm 1 analyzes the “nutrients_cleaned.csv” file by calculating the Top 10 Foods for each Macronutrient in the dataset and generating a bar chart representation of the data.
+ Steps:
+ Read the dataset into a Pandas DataFrame.
+ Assign variables to get the top 10 foods/ macro. 
+ Create function to generate Bar charts with Pygal.
+ Assign variables to generate charts by calling the function. 
+ Rendered the variables to different svg files.
+ Graphs saved in folder as "top_{macro}.svg" 
+ Algorithm 2 analyzes the “nutrients_cleaned.csv” file by calculating the quantity of each Macronutrient in each of the food groups/ categories in the dataset and generating a bar chart representation of the data. 
+ Steps:
+ Read the dataset into a Pandas DataFrame.
+ Extract unique food categories.
+ Loop through each food category to filter data.
+ Sum macronutrients for the category.
+ Create Pie Chart using Pygal.
+ Add macronutrient data to the chart.
+ Save the generated chart as an SVG file.
+ The visualisations ran smoothly with no errors and successfully generated all my needed charts as SVG files!!!
+ Weeks 10&11 (24/02/25 - 03/03/25):
+ Began working on the artefact’s website html file (artefact.html) and a css file(style.css) for styling. 
+ Main resource for the development of artefact was W3Schools. Got a lot of the colors on that and some of the website’s features were inspired by their ideas. 
+ One of the challenges I faced when working on the Artefact’s display was when my accordion css started not working properly. I then moved it to a file of its own (accordionStyle.css) and the issue was sorted.
+ Finished coding most of the styling for my website then I created a new html file for my report (index.html) and its styling file(reportStyle.css).
+ Started working on the actual information and recommendations I would display on my website.
+ Polished most of the code and added different backgrounds instead of colours. Needed to edit the (artefactmainbackground.png) one in paint to make it more legible.
+ Went through all the graphs and images and embedded the relevant ones in my project.
+  Final Weeks (10/03/25 - 17/03/25):
+ Started the data input/user interaction part of my artefact where the user inputs their usernames, daily calories and their top 10 favourite foods from my data set through a checkbox, which would be turned into graphs for the users top 10 favourite foods then to all users top 10 favourites. 
+ Used Javascript in a HTML website and JSON to get the foods column for the checkboxes. 
+ The major problem I had with this was that the user’s information is saved in the browser as opposed to a file. This means the information was reset anytime ithe code ran in a different navigator or PC.
+ Didn’t have enough time for styling.
+ As I completed this with very little time left, this section was left not working or looking nearly as good as I expected it to be and as it should.
+ Recorded Video.
+ Ensured all’s working correctly and submitted.
+ Testing Table:
+ Evaluation:
+ I achieved most of my goals for this project as I managed to complete the data cleaning and data visualization. However, I wish I’d started working on user input features earlier as they were the most difficult and could have turned out much better with more time investment. I also would have structured and styled my main artefact differently—especially the favorites section. While I like how it looks, I should have prioritized functionality as, without the previous code working/ stored data, it’s useless.
+ Another thing I might have thought twice, looking back, is my choice of dataset as the information was very hard to clean. I also spent too long researching, especially in the first two weeks when I could have covered the basics and started with my artefact and report way sooner. I noticed my indecisiveness and perfectionism cost me a lot of time and that’s another thing I’d do differently. I realised too late that I might have misinterpreted the Flow Chart part as it should have documented my process rather than guiding users through the artifact but as it looks okay and I’m on a deadline, I’ll leave it as is. 
+ Apart from those things, I’m pretty happy with my project. I believe I met the majority of the brief successfully with the exception of the second Advanced Requirement . Learned various new skills during development., got very engaged with the project and had multiple different ideas I wanted to implement, such as making the BMI section more interactive, use of progress bars, letting users log goals (e.g., gain muscle, lose fat) and receiving food recommendations, but due to the time constraints and the brief’s actual requirements, I prioritised the other things. 
+ References and Summary:
+ Word Count
+  Main References:
+ First Kaggle Page- "Food Nutrition Analysis+EDA 📊" by Niharika Pandit
+ Main website-Nutrition and Health Goals Section: Information
+ Main website-Nutrition and Health Goals Section: Bmi Calculator
+ Data Cleaning-Pandas Documentation
+ Chart Visualizations Pygal Documentation
+ Healthline: What are Macronutrients?
+ Html, Css and Javascript references:
+ Ideas for HTML website 
+ Colour references
+ Css color picker
+ Learning Javascript
+ CSV to JSON converter
+ Guide to Making Flowchart
+ Image references:
+ Main website: Header background image 
+ Main website: Food Categories image
+ Report website: Header background image 
+ Report website: Main section background image
+ Main Website Main-Background
+ App Used to make Flowchart.
+ The End!!!

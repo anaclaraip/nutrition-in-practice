@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the Data - Health Goals Through Nutrition</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css">
+</head>
+<body>
+
+<header class="header header-small">
+  <h1>Explore the Data</h1>
+  <p>Search every food, build your own charts and see how the dataset was prepared.</p>
+</header>
+
+<nav class="navbar">
+  <a href="artefact.html"><i class="fi fi-bs-home"></i> Home</a>
+  <a href="myProfile.html">My Profile</a>
+  <a href="artefact.html#learn-section">Learn</a>
+  <a href="artefact.html#calculator">Calorie Calculator</a>
+  <a href="explore.html" class="right active">Explore the Data</a>
+</nav>
+
+<main class="explore">
+
+  <!-- ===================== 1. How the data was made ===================== -->
+  <section class="card">
+    <h2>How this data was made</h2>
+    <p>The website runs on a dataset of foods from Kaggle. Before it could be used, it went through
+       a Python pipeline. Each box shows how many foods were left after that step:</p>
+    <ol class="pipeline" id="pipeline"></ol>
+
+    <div class="before-after">
+      <div>
+        <h4>Before: a row from the raw file</h4>
+        <pre>Milk skim, 1 qt., 984, 360, 36, t, t, 0, 52</pre>
+        <p class="small">Food, portion, grams, calories, protein, fat, sat. fat, fibre, carbs.
+           Portions are all different sizes, and "t" means a trace (almost zero).</p>
+      </div>
+      <div>
+        <h4>After: the same food, cleaned</h4>
+        <pre>Milk skim, 36.6 kcal, 3.7 g protein, 0 g fat, 0 g sat. fat, 0 g fibre, 5.3 g carbs</pre>
+        <p class="small">Every value is now per 100 g, so all foods can be compared fairly.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Which files do what?</summary>
+      <ul>
+        <li><code>cleaningData.py</code> (pandas): cleans <code>nutrients_csvfile.csv</code> and saves
+            <code>nutrients_cleaned.csv</code>, <code>foods.json</code> and <code>js/data.js</code>.</li>
+        <li><code>graphs.py</code> (pygal): Algorithm 1, the Top 10 bar charts for each nutrient.</li>
+        <li><code>pieCharts.py</code> (pygal): Algorithm 2, the % of calories from each macro in each food group.</li>
+        <li><code>app.py</code> (Flask): the server that saves user profiles in <code>users.csv</code>
+            and counts the most popular favourite foods.</li>
+        <li><code>js/</code>: the JavaScript for the website (this page, the profile form, the
+            Favourites box and the calculator).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Why were some foods removed by validation?</summary>
+      <p>The data was checked against rules that must always be true. Saturated fat can't be more than total fat,
+         fibre can't be more than total carbs, 100 g of food can't contain more than 100 g of protein, fat and carbs,
+         and the calories must roughly match the macros (4 kcal per gram of protein or carbs, 9 per gram of fat).
+         Rows that broke these rules had typing mistakes in the original source, so they were removed rather than
+         shown with wrong numbers.</p>
+    </details>
+  </section>
+
+  <!-- ===================== 2. Chart builder ===================== -->
+  <section class="card">
+    <h2>Build your own chart</h2>
+    <div class="controls">
+      <label>Show the
+        <select id="cb-order">
+          <option value="desc">highest</option>
+          <option value="asc">lowest</option>
+        </select>
+      </label>
+      <label>
+        <select id="cb-count">
+          <option>5</option>
+          <option selected>10</option>
+          <option>15</option>
+          <option>20</option>
+        </select>
+        foods by
+      </label>
+      <label>
+        <select id="cb-nutrient"></select>
+      </label>
+      <label>in
+        <select id="cb-category"><option value="">all food groups</option></select>
+      </label>
+    </div>
+    <div class="chart-box" id="builder-box"><canvas id="builder-chart" aria-label="Chart of foods"></canvas></div>
+    <p class="small" id="builder-note"></p>
+  </section>
+
+  <!-- ===================== 3. Compare ===================== -->
+  <section class="card">
+    <h2>Compare foods</h2>
+    <p>Tick up to 5 foods in the table below to compare them side by side.</p>
+    <div id="compare-chips" class="chosen"></div>
+    <div class="chart-box compare-box" id="compare-box"><canvas id="compare-chart" aria-label="Comparison of the chosen foods"></canvas></div>
+    <div id="compare-text" class="compare-text" hidden></div>
+  </section>
+
+  <!-- ===================== 4. Table ===================== -->
+  <section class="card">
+    <h2>All foods <span class="count" id="row-count"></span></h2>
+    <div class="controls">
+      <input type="search" id="table-search" placeholder="Search foods...">
+      <select id="table-category" aria-label="Filter by food group"><option value="">All food groups</option></select>
+    </div>
+    <p class="small">Click a column heading to sort. All values are per 100 g.</p>
+    <div class="table-wrap">
+      <table id="food-table">
+        <thead>
+          <tr>
+            <th>Compare</th>
+            <th data-key="food" aria-sort="none">Food</th>
+            <th data-key="category" aria-sort="none">Group</th>
+            <th data-key="calories" aria-sort="none">kcal</th>
+            <th data-key="protein" aria-sort="none">Protein (g)</th>
+            <th data-key="carbs" aria-sort="none">Carbs (g)</th>
+            <th data-key="fat" aria-sort="none">Fat (g)</th>
+            <th data-key="satFat" aria-sort="none">Sat. fat (g)</th>
+            <th data-key="fiber" aria-sort="none">Fibre (g)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <h2>Thank you for your visit!</h2>
+  <p>Data: “Food Nutrition Analysis + EDA” dataset by Niharika Pandit on Kaggle.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="js/data.js"></script>
+<script src="js/nutrition.js"></script>
+<script src="js/explore.js"></script>
+</body>
+</html>
